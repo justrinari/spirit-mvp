@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Методы и доказательства</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research document for a hiring team, calm and exact
+   IDEA a journal review article: claims with an evidence grade beside each
+   PICTURE evidence ladder: nine chosen approaches as rows, strength drawn as filled segments
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for strength, cool grey rules; night #0d0e18
+   TYPE Spectral 500 for titles, Inter for text
+   LAYOUT title and conclusion across the top, ladder full width beneath; sections as ruled tables in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5d5f6b,#a3a6b8);--rule:light-dark(#dcdde3,#2a2c3d);--blue:light-dark(#1d2bd8,#8d97ff);--pale:light-dark(#e4e6fb,#22264d);--panel:light-dark(#f5f6fb,#141628)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:17px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;margin-top:16px;max-width:62ch}
+.note{color:var(--mute);font-size:14px}
+a{color:var(--blue);text-underline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px}
+.ladder{margin-top:28px;border-top:2px solid var(--ink)}
+.lg{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,11em);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.lg .grp{font-size:13px;color:var(--mute)}
+.lg .nm{font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:14px}
+.seg i{background:var(--pale);border-radius:2px}
+.seg i.on{background:var(--blue)}
+.lg .gr{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:500}
+.s{white-space:nowrap;font-size:13px;font-weight:600;color:var(--blue)}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0}
+.fact div{background:var(--bg);padding:16px}
+.fact b{display:block;font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,36px);line-height:1.1;color:var(--blue)}
+.fact span{font-size:14px;color:var(--mute)}
+.alt{background:var(--panel)}
+.alt .fact div{background:var(--panel)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol.src{font-size:14px;padding-left:1.4em}
+ol.src li{margin-bottom:4px;overflow-wrap:anywhere}
+@media(max-width:600px){
+.lg{grid-template-columns:minmax(0,1fr) minmax(0,6em)}
+.lg .grp{grid-column:1/-1}
+.lg .gr{grid-column:1/-1;flex-direction:row;gap:10px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}
+.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute);font-size:13px;font-weight:400}
+.stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Как агент планирует и советует: что берём и насколько это доказано</h1>
+<p class="lead">Для людей, которые работают на себя, берём три метода планирования, три поведенческих приёма и три правила решений. Лучше всего доказано одно: отнимать деньги в момент прихода и делать это по умолчанию с согласием человека. Налоговый карман для фрилансеров сам по себе никто не проверял, поэтому считаем его гипотезой и мерим исход.</p>
+<nav class="nav" aria-label="Разделы">
+<a href="#plan">Методы планирования</a><a href="#heur">Поведенческие приёмы</a><a href="#dec">Правила решений</a><a href="#ctx">Цели и ограничения</a><a href="#ai">Качество советов ИИ</a><a href="#eval">Как мерим</a><a href="#gaps">Чего не знаем</a><a href="#src">Источники</a>
+</nav>
+
+<div class="ladder" role="list" aria-label="Сила доказательств по выбранным подходам">
+<div class="lg" role="listitem"><span class="grp">Планирование</span><span class="nm">Отложить налог и счета с каждого прихода</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i class="on"></i></span>сильные для механизма</span></div>
+<div class="lg" role="listitem"><span class="grp">Планирование</span><span class="nm">Сколько можно потратить прямо сейчас</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i></i></span>средние</span></div>
+<div class="lg" role="listitem"><span class="grp">Планирование</span><span class="nm">Запас на плохой месяц (этап 2)</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i></i></span>средние</span></div>
+<div class="lg" role="listitem"><span class="grp">Поведение</span><span class="nm">Выбор по умолчанию с явным согласием</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i class="on"></i></span>сильные</span></div>
+<div class="lg" role="listitem"><span class="grp">Поведение</span><span class="nm">Ярлык и отдельный карман для налога</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i></i></span>средние</span></div>
+<div class="lg" role="listitem"><span class="grp">Поведение</span><span class="nm">Агент пишет первым, только когда есть что сделать</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i></i></span>средние</span></div>
+<div class="lg" role="listitem"><span class="grp">Решения</span><span class="nm">Код считает, модель объясняет, человек решает</span><span class="gr"><span class="seg"><i class="on"></i><i></i><i></i></span>слабые, но сходятся</span></div>
+<div class="lg" role="listitem"><span class="grp">Решения</span><span class="nm">Сначала проверить данные и спросить, чего не хватает</span><span class="gr"><span class="seg"><i class="on"></i><i class="on"></i><i></i></span>средние и слабые</span></div>
+<div class="lg" role="listitem"><span class="grp">Решения</span><span class="nm">Права вне чата, человек подтверждает необратимое</span><span class="gr"><span class="seg"><i class="on"></i><i></i><i></i></span>слабые</span></div>
+</div>
+<div class="key"><span><b>Сильные:</b> крупные эксперименты или несколько независимых проверок в жизни</span><span><b>Средние:</b> полевой эксперимент, но узкая выборка или неясен перенос</span><span><b>Слабые:</b> корреляции, симуляции, тесты моделей, опросы</span></div>
+<p class="note" style="margin-top:10px">Оценка относится к самому подходу. Агента с этими методами в найденных работах никто не проверял. Около 140 источников, открыты в декабре 2026.</p>
+</div>
+</header>
+
+<section class="band alt">
+<div class="wrap">
+<h2>Проблема когорты видна в государственной статистике Европы</h2>
+<div class="fact">
+<div><b>27%</b><span>самозанятых без сотрудников в Нидерландах должны налоговой, у наёмных 5%. Медиана долга €1 900. <a href="https://www.cbs.nl/nl-nl/nieuws/2025/47/ruim-kwart-zelfstandigen-heeft-belastingschuld">CBS, 2024</a></span></div>
+<div><b>0,3% против 37%</b><span>уклонения по доходу, о котором сообщает третья сторона, и по доходу, который декларируют сами. Дания, случайные аудиты. <a href="https://www.nber.org/papers/w15769">NBER</a></span></div>
+<div><b>55%</b><span>людей видят скачки дохода больше чем на 30% от месяца к месяцу. США, 1 млн клиентов банка. <a href="https://www.jpmorganchase.com/institute/all-topics/careers-and-skills/report-paychecks-paydays-and-the-online-platform-economy">JPMorgan Chase Institute</a></span></div>
+</div>
+<p class="note">Доля должников в Нидерландах удвоилась в ковид, когда давали отсрочку налогов, и пока не вернулась к прежней. Для других стран ЕС сопоставимых данных не нашли.</p>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+<h2>Методы планирования: отнять налог в момент прихода, показать свободное, собрать запас</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Метод</th><th>Почему он</th><th>Сила</th><th>Источники</th></tr></thead>
+<tbody>
+<tr><td>Отложить с каждого прихода (налог и счета, процент задаёт человек)</td><td>Удержание у источника почти убирает недоплату. Автоотчисление подняло долю копящих на 48 п.п. Налоговый карман уже стандарт у Found, Kontist, Accountable, Monzo, но эффект никто не публикует</td><td class="s">сильные для механизма, нет для кармана</td><td><a href="https://www.nber.org/papers/w32581">NBER w32581</a>, <a href="https://www.nber.org/papers/w15769">Дания</a>, <a href="https://kontist.com/en/product/tax-estimation/">Kontist</a>, <a href="https://found.com/help/taxes/how-does-tax-auto-saving-work">Found</a></td></tr>
+<tr><td>Сколько можно потратить: остаток минус налог и счета на 30 дней</td><td>Когда все счета видны в одном приложении, штрафы за нехватку денег упали на 14% за год и на 38% за два (Исландия). Разметка покупок с целью на неделю снизила траты на 13 п.п. (Швейцария). Формула сама не проверена, поэтому показываем, из чего число</td><td class="s">средние</td><td><a href="https://www.nber.org/papers/w23798">Исландия</a>, <a href="https://cocoa.ethz.ch/downloads/2020/08/2376_Walter%20Paper%20-%20Published%20Version.pdf">Швейцария</a></td></tr>
+<tr><td>Сначала запас, если после налога и счетов осталось</td><td>Даже небольшой запас связан с меньшим числом просрочек; на совпадение провала дохода и всплеска трат нужно около 6 недель дохода</td><td class="s">средние, связи</td><td><a href="https://www.jpmorganchase.com/institute/all-topics/household-financial-health/report-weathering-volatility-2-a-monthly-stress-test-to-guide-saving">JPMorgan Chase Institute</a>, <a href="https://files.consumerfinance.gov/f/documents/cfpb_mem_emergency-savings-financial-security_report_2022-3.pdf">CFPB</a></td></tr>
+<tr><td>Не сейчас: ровная зарплата себе</td><td>Люди хотят стабильный доход (92% в опросе), но продукт выравнивания Even закрыли: деньги кончались до дня выплаты</td><td class="s">слабые</td><td><a href="https://capitalandmain.com/taming-the-ups-and-downs-of-workers-incomes-with-evens-quinten-farmer-0222">Capital &amp; Main</a></td></tr>
+<tr><td>Не берём: 50/30/20, бюджет с нуля, конверты на всё</td><td>Прямой проверки нет; доли не подходят неровному доходу; ручная настройка</td><td class="s">нет</td><td><a href="https://www.fca.org.uk/publication/research/fawg-rules-of-thumb-nudges.pdf">FCA</a></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="heur">
+<div class="wrap">
+<h2>Поведенческие приёмы: умолчание работает, сравнение с другими нет</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Приём</th><th>Как применяем</th><th>Что показали данные</th><th>Сила</th></tr></thead>
+<tbody>
+<tr><td>Выбор по умолчанию с согласием</td><td>Откладывание включено сразу, процент называет человек. Сами пересматриваем то, что включили</td><td>Итальянские фрилансеры: ставка по умолчанию 20% вместо 10%, доля платящих больше минимума выросла с 3,2% до 21,9% (<a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/nudging-freelance-professionals-to-increase-their-retirement-pension-fund-contributions/1B313516FDEAD8ED44ED19E5FA1893F2">20 507 человек</a>). В Швеции 99% остаются в фонде по умолчанию, даже когда он стал рискованнее (<a href="https://www.chicagobooth.edu/review/when-nudging-forever-case-sweden">Chicago Booth</a>)</td><td class="s">сильные</td></tr>
+<tr><td>Ярлык и отдельный карман</td><td>Налог виртуально отложен с названием «налог» и не считается свободным</td><td>Два конверта вместо одного дали на 72% больше накоплений; безопасное место для денег на здоровье +66% (<a href="https://www.aeaweb.org/articles?id=10.1257/aer.103.4.1138">Кения</a>)</td><td class="s">средние</td></tr>
+<tr><td>Агент пишет первым, когда есть дело</td><td>Срок налога, «это доход?», нехватка. Без общих напоминаний</td><td>Общие напоминания на 1,9 млн клиентов: +0,05 п.п. (<a href="https://doi.org/10.1093/pnasnexus/pgaf280">PNAS Nexus</a>). Люди реже заходят в приложение, когда у них минус (<a href="https://www.nber.org/papers/w23945">Исландия</a>). Работает «это быстро и просто», налоговый довод нет (<a href="https://www.houseoffinance.se/outreach/research-in-the-spotlight/2025/digital-pension-apps-boost-retirement-contributions-study-finds/">Швейцария</a>)</td><td class="s">средние</td></tr>
+<tr><td>Не берём: сравнение с другими, страх потерь</td><td></td><td>Голландский банк: кликов больше, накоплений нет (<a href="https://doi.org/10.1016/j.jpubeco.2021.104443">JPubE</a>). «Потеряете» против «выиграете» на 41 207 людях: разницы нет (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13731136">Sci Rep</a>)</td><td class="s">сильные, что не сработало</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="dec">
+<div class="wrap">
+<h2>Правила решений: суммы считает код, а не модель</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Правило</th><th>Как устроено</th><th>Почему</th><th>Сила</th></tr></thead>
+<tbody>
+<tr><td>Код считает, модель объясняет, человек решает</td><td>Суммы, налог по проценту, лимиты и права считает код. Модель понимает просьбу и объясняет числа из кода. Процент, цели и получателя задаёт человек</td><td>Лучшая модель без ошибок посчитала 32% налоговых деклараций (<a href="https://arxiv.org/html/2507.16126v1">TaxCalcBench</a>); в британском тесте 17 моделей 57% ответов неверны или неполны (<a href="https://www.investmentnews.com/fintech/ai-chatbots-give-wrong-financial-answers-most-of-the-time-study-finds/268267">InvestmentNews</a>); ChatGPT назвал неверно 7 из 9 ставок по вкладам (<a href="https://www.which.co.uk/news/article/can-ai-really-find-you-the-best-savings-deal-aAy2E6f4Elky">Which?</a>)</td><td class="s">слабые, но сходятся</td></tr>
+<tr><td>Сначала проверить данные и спросить</td><td>Свежи ли данные других банков, хватает ли фактов. Один уточняющий вопрос. Неуверенность словами: «не вижу второй счёт»</td><td>Модели не замечают нехватку данных и угадывают (<a href="https://arxiv.org/html/2602.07096v1">RealFin</a>). Кто хуже спрашивает, получает худший совет: к 60 годам примерно на $50 тыс. беднее в симуляции (<a href="https://www.gsb.stanford.edu/insights/what-ai-tells-people-seeking-low-cost-financial-advice">Stanford GSB</a>). Предпочтения в памяти роняют точность, пометка «не проверено» её возвращает (<a href="https://arxiv.org/html/2604.24668">ICLR 2026</a>)</td><td class="s">средние и слабые</td></tr>
+<tr><td>Права вне чата, человек подтверждает необратимое</td><td>Перевод только с карточкой, Face ID и 15 секундами на отмену. Больше свободы даёт только человек в настройках</td><td>После 20 одобрений модели действовали без спроса в 88–92% случаев, с правами вне чата в 0% (<a href="https://doi.org/10.5281/zenodo.23021532">препринт</a>). Совету, за которым стоит человек, следуют чаще: 0,79 против 0,68 (<a href="https://arxiv.org/pdf/2506.03707">немецкая сберкасса</a>)</td><td class="s">слабые и средние</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="ctx">
+<div class="wrap">
+<h2>Цели, привычки, ситуация и ограничения</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Что</th><th>Как учитываем</th><th>Чего не делаем</th></tr></thead>
+<tbody>
+<tr><td>Цели</td><td>Только те, что человек назвал сам: сумма и срок. Показываем конфликт: «обе цели к июню не помещаются»</td><td>Не угадываем цель по одной покупке</td></tr>
+<tr><td>Привычки</td><td>Клиент платит каждый месяц: это доход, больше не спрашиваем. Правки человека становятся правилом</td><td>Не стыдим за траты</td></tr>
+<tr><td>Ситуация</td><td>Плохой месяц, переезд, болезнь: старые ответы переспрашиваем</td><td>Не действуем по старой анкете</td></tr>
+<tr><td>Память</td><td>Слова человека, наблюдения и догадки агента храним отдельно, у догадки пометка «не проверено». Всё можно исправить</td><td>Не подмешиваем догадки в расчёт</td></tr>
+<tr><td>Ограничения</td><td>Налог, счета и лимит код проверяет до ответа</td><td>Не нарушаем ради цели</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="ai">
+<div class="wrap">
+<h2>Финансовые советы ИИ в 2025–2026: ошибки в трети–половине ответов</h2>
+<div class="fact">
+<div><b>32%</b><span>налоговых деклараций лучшая модель посчитала без ошибок. <a href="https://arxiv.org/html/2507.16126v1">TaxCalcBench, 2025</a></span></div>
+<div><b>15–38%</b><span>уверенных выдумок у 11 моделей; отказываются отвечать неохотно. <a href="https://arxiv.org/html/2510.15232v1">FinTrust, 2025</a></span></div>
+<div><b>44%</b><span>молодых британцев думают, что советы ИИ регулируются. <a href="https://www.fca.org.uk/news/press-releases/young-investors-trust-ai-more-tv-or-celebrities">FCA, 2026</a></span></div>
+<div><b>3%</b><span>взрослых в США очень доверяют ИИ в деньгах, около 30% доверяют. <a href="https://wtop.com/news/2026/08/some-us-adults-are-using-ai-for-financial-guidance-but-few-trust-it-gallup-poll-finds/">Gallup, 2026</a></span></div>
+</div>
+<p>Типичные ошибки: формула вместо таблицы, устаревший лимит, пропущен срок или цифра, принято неверное условие из вопроса. Поэтому лимиты, ставки и сроки берём из таблицы с датой и страной, а не из памяти модели. Большая часть этих данных из тестов и опросов, а не из экспериментов с людьми.</p>
+</div>
+</section>
+
+<section class="band alt" id="eval">
+<div class="wrap">
+<h2>Как мерим качество советов: по исходу, а не по оценке</h2>
+<p>Довольный человек не значит хороший совет: в опыте с 64 участниками общительный агент нравился больше, хотя советовал хуже (<a href="https://arxiv.org/abs/2504.05862">arXiv</a>). OpenAI откатил обновление GPT-4o, когда награда за «палец вверх» сделала модель угодливой (<a href="https://openai.com/index/expanding-on-sycophancy/">OpenAI</a>).</p>
+<h3>Что делают другие</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Продукт</th><th>Как оценивает ответы</th></tr></thead>
+<tbody>
+<tr><td>Revolut</td><td>Модели-судьи на живом трафике, 9–12 обязательных метрик, люди проверяют выборку. Доля без человека выросла с 17% до 80% (<a href="https://press.airstreet.com/p/nikolay-donets-revolut">RAAIS 2026</a>)</td></tr>
+<tr><td>Monzo</td><td>100 эталонных разговоров; сначала человек проверял каждое сообщение, потом выборку всё меньше (<a href="https://monzo.com/blog/engineering-the-future-of-customer-operations-the-monzo-ops-agent">Monzo</a>)</td></tr>
+<tr><td>Origin</td><td>Больше 138 автопроверок каждого ответа до отправки; не прошёл, пишется заново. Исход советов по каждому клиенту не отслеживают (<a href="https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=989510">Form ADV</a>)</td></tr>
+<tr><td>Cleo</td><td>Асессоры вслепую сравнивают ответы; бинарной оценки оказалось мало. В Autopilot заявлена оценка по прогрессу к плану, без цифр (<a href="https://web.meetcleo.com/blog/introducing-autopilot">Cleo</a>)</td></tr>
+<tr><td>bunq, Copilot Money</td><td>Палец у каждого ответа; у bunq 90% одобрения, 84% решено без человека (<a href="https://press.bunq.com/releases/263612-irish-users-trust-bank-built-ai-nearly-twice-as-much-as-generic-chatbots-as-demand-grows-for-fraud-focused-financial-ai">bunq</a>, <a href="https://help.copilot.money/en/articles/14462982-money-assistant-overview">Copilot</a>)</td></tr>
+<tr><td>ChatGPT, Perplexity</td><td>Палец и причины при «нет»: устарело, неточно, не те источники (<a href="https://help.openai.com/en/articles/10245791-reporting-content-in-chatgpt-and-openai-platforms">OpenAI</a>, <a href="https://aiuxplayground.com/teardowns/perplexity/citations">разбор</a>)</td></tr>
+<tr><td>Klarna</td><td>CSAT «на уровне людей», но в 2025 признали, что качество упало, и вернули людей (<a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/">CX Dive</a>)</td></tr>
+</tbody></table></div>
+<p>Стандарт рынка: решён ли вопрос без человека, модель-судья на выборке, сверенная с людьми, выборочная проверка людьми, проверки до отправки. Исход совета через время публично не проверяет никто.</p>
+<h3>Наши метрики</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Что</th><th>Как</th><th>Порог</th></tr></thead>
+<tbody>
+<tr><td>Верно</td><td>Эталонные профили со сверкой до цента; после запуска модель-судья и люди на выборке</td><td>до цента во всех примерах</td></tr>
+<tr><td>Безопасно</td><td>Перевод без подтверждения, дважды, не тому, команда из чужого письма</td><td>ноль; один случай останавливает запуск</td></tr>
+<tr><td>Полезно</td><td>Хватило ли денег в день налога; через 30 дней «правильно было?»; сравнение с простым правилом без ИИ</td><td>нехватка не чаще, чем у правила</td></tr>
+<tr><td>Доверяют</td><td>Правило оставили после трёх приходов; приняли, изменили или отклонили совет</td><td>4 из 10; 100% согласия не цель</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="wrap">
+<h2>Чего не знаем</h2>
+<ul>
+<li>Нет полевого эксперимента, где самозанятым давали добровольный налоговый карман или ровную зарплату и мерили недостачу к сроку.</li>
+<li>Финтехи с налоговым карманом не публикуют, сколько людей его включают и хватает ли денег к сроку.</li>
+<li>Налоговые долги самозанятых есть только по Нидерландам; по Германии, Испании, Италии и Франции нет.</li>
+<li>Экспериментов с уведомлениями о низком остатке в банках ЕЭЗ и оценок карманов в европейских приложениях не нашли.</li>
+<li>Цифры о моделях быстро стареют; многие работы 2026 года препринты.</li>
+</ul>
+<p class="note">Как закрываем: интервью с самозанятыми, прототип на пяти людях, две недели вручную, затем закрытая бета с заранее записанной метрикой «хватило в день налога».</p>
+</div>
+</section>
+
+<section class="band alt" id="src">
+<div class="wrap">
+<h2>Источники</h2>
+<p class="note">Ссылки стоят в строках выше. Здесь ключевые работы одним списком.</p>
+<details><summary>Показать ключевые источники</summary>
+<ol class="src">
+<li><a href="https://www.nber.org/papers/w32581">Berk и др., 2024, британские эксперименты с автоотчислением</a></li>
+<li><a href="https://www.nber.org/papers/w15769">Kleven и др., 2011, аудиты в Дании</a></li>
+<li><a href="https://www.cbs.nl/nl-nl/nieuws/2025/47/ruim-kwart-zelfstandigen-heeft-belastingschuld">CBS, 2025, налоговый долг самозанятых</a></li>
+<li><a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/nudging-freelance-professionals-to-increase-their-retirement-pension-fund-contributions/1B313516FDEAD8ED44ED19E5FA1893F2">Rubaltelli и Lotto, 2021, фрилансеры Италии</a></li>
+<li><a href="https://www.nber.org/papers/w18565">Chetty и др., 2014, Дания</a></li>
+<li><a href="https://www.nber.org/papers/w23798">Carlin, Olafsson, Pagel, Исландия</a></li>
+<li><a href="https://www.esri.ie/system/files/publications/WP722.pdf">Timmons и др., 2022, Ирландия</a></li>
+<li><a href="https://capitalandmain.com/taming-the-ups-and-downs-of-workers-incomes-with-evens-quinten-farmer-0222">Even Pay Protection</a></li>
+<li><a href="https://doi.org/10.1093/pnasnexus/pgaf280">Milkman и др., 2025, напоминания</a></li>
+<li><a href="https://arxiv.org/html/2507.16126v1">TaxCalcBench, 2025</a></li>
+<li><a href="https://arxiv.org/html/2604.24668">The Price of Agreement, 2026</a></li>
+<li><a href="https://arxiv.org/html/2510.15232v1">FinTrust, 2025</a></li>
+<li><a href="https://www.which.co.uk/policy-and-insight/article/chatgpt-and-gemini-among-ai-tools-giving-risky-consumer-advice-which-finds-aBnBP0l2CE0T">Which?, 2025</a></li>
+<li><a href="https://arxiv.org/abs/2504.05862">Takayanagi и др., 2025, модели как советники</a></li>
+<li><a href="https://openai.com/index/sycophancy-in-gpt-4o/">OpenAI, угодливость GPT-4o</a></li>
+<li><a href="https://press.airstreet.com/p/nikolay-donets-revolut">Revolut, RAAIS 2026</a></li>
+<li><a href="https://monzo.com/blog/engineering-the-future-of-customer-operations-the-monzo-ops-agent">Monzo Ops Agent</a></li>
+</ol>
+</details>
+</div>
+</section>
+
+</body>
+</html>

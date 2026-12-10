@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как я пришёл к MVP: B2C и B2B</title>
+<meta name="claude:search" content="Кликабельная страница о ходе продуктового исследования для re:verse: двойной алмаз для частных лиц (B2C) с экранами прототипа MVP и для бизнеса (B2B), шаги цепочкой вопрос, метод, ответ, допущение с подробностями по клику, матрица GE-McKinsey на 27 рынков, порядок, в котором берём рынки, итог: состав MVP по MoSCoW и этапы в две полосы, и часть 4 о методах финансового агента: три подхода (налог откладывается сразу, правило вместо курса, код считает, модель говорит, человек решает), ментальные ярлыки, код и модель, оценка качества, голос, словарь из 12 слов, обучение.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14202a;--mut:#5b6872;--acc:#1d5f86;--deep:#174b6b;--soft:#f3f6f8;--line:#e3e8eb;--sky:#dcebf4;--amb:#8a5300;--ambbg:#fff6e5;--font:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0}
+body{background:#dfe5ea;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:240px minmax(0,1000px);gap:24px;justify-content:center;padding:24px 20px 60px}
+
+/* содержание слева */
+.toc{position:sticky;top:24px;align-self:start;background:#fff;border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 40px rgba(13,44,64,.08);max-height:calc(100vh - 48px);overflow:auto}
+.toc .who{font-size:12px;color:var(--mut);padding:0 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.toc .who b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+.toc .part{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:10px 8px 4px}
+.toc a{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:5px 8px;border-radius:8px;color:var(--ink);line-height:1.3}
+.toc a i{font-style:normal;font-size:11px;font-weight:600;color:var(--acc);min-width:14px}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--sky);color:var(--deep);font-weight:600}
+.toc .tools{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:6px}
+.toc button{flex:1;font:inherit;font-size:12px;font-weight:600;color:var(--acc);background:var(--soft);border:0;border-radius:8px;padding:7px 6px;cursor:pointer}
+.toc button:hover{background:var(--sky)}
+.toc .toc-btn{display:none;align-items:center;gap:10px;width:100%;flex:none;font:inherit;font-size:14px;font-weight:400;color:var(--ink);background:#fff;border:0;border-radius:0;padding:13px 16px;cursor:pointer;text-align:left}
+.toc-btn .tb-i{font-size:16px;color:var(--acc)}
+.toc-btn .tb-t{font-weight:600;flex:none}
+.toc-btn .tb-c{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.toc-btn .tb-c:not(:empty)::before{content:"· "}
+/* меню: компактно, но с воздухом */
+.toc{padding:14px 12px;gap:1px}
+.toc .who{padding:0 8px 9px;margin-bottom:5px;font-size:12px}
+.toc .part{font-size:10.5px;padding:10px 8px 3px;line-height:1.25}
+.toc a{font-size:13px;padding:4px 8px;line-height:1.3}
+.toc .tools{margin-top:8px;padding-top:8px}
+.toc button{padding:6px 6px;font-size:12px}
+
+.main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.page{background:#fff;border-radius:22px;padding:28px 30px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(13,44,64,.12)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px}
+.top b{font-weight:600;color:var(--ink)}
+.hero{background:linear-gradient(120deg,#1d5f86,#174b6b);border-radius:20px;padding:22px 26px 21px;color:#fff}
+.hero .tag{font-size:12.5px;font-weight:600;opacity:.8}
+.hero h1{font-size:30px;line-height:1.12;font-weight:600;letter-spacing:-.02em;margin-top:6px;text-wrap:balance}
+.hero p{margin-top:9px;font-size:14.5px;line-height:1.45;color:#d7e6ef;max-width:720px}
+.blk{background:var(--soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bh h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.bh .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.dia svg{display:block;width:100%;height:auto;max-height:300px}
+.dia svg a{cursor:pointer}
+.dia svg a:hover circle{stroke:#f2b84b;stroke-width:3}
+
+/* цепочка: вопрос, метод, ответ, допущение */
+.chain{display:flex;flex-direction:column;gap:6px}
+.ch-h,.chain summary,.chain .row{display:grid;grid-template-columns:26px 1.05fr .85fr 2fr 1fr 26px;gap:12px;align-items:center}
+.chain summary{position:relative}
+.chain summary::after{content:"";width:26px;height:26px;border-radius:99px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M3 4.5l3 3 3-3%27 fill=%27none%27 stroke=%27%231d5f86%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s,background-color .2s}
+.chain summary:hover::after{background-color:var(--sky)}
+.chain details[open]>summary::after{transform:rotate(180deg);background-color:var(--sky)}
+@media (prefers-reduced-motion:reduce){.chain summary::after{transition:none}}
+.ch-h{font-size:12px;font-weight:600;color:var(--mut);padding:0 14px}
+.chain details{background:#fff;border-radius:14px;scroll-margin-top:20px}
+.chain summary{list-style:none;padding:13px 14px;cursor:pointer;border-radius:14px}
+.chain summary::-webkit-details-marker{display:none}
+.chain summary:hover{background:#fafcfd}
+.chain .row{background:#fff;border-radius:14px;padding:13px 14px}
+.chain .n{display:inline-flex;width:24px;height:24px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;align-items:center;justify-content:center}
+.chain .d2 .n{background:var(--deep)}
+.chain .n.z{background:#7a5aa6}
+.chain h3,.chain .fw,.chain summary p,.chain .as{font-size:13.6px;line-height:1.42}
+.chain h3{font-weight:600}
+.chain .fw{font-weight:600;color:var(--acc)}
+.chain summary p{color:var(--mut)}
+.chain summary p b{color:var(--ink);font-weight:600}
+.as{background:var(--ambbg);border-radius:9px;padding:7px 10px;color:var(--ink)}
+.more-l{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:600;color:var(--acc);border-bottom:1px dashed var(--acc);white-space:nowrap}
+details[open] .more-l{display:none}
+.more{margin:0 14px 14px 52px;padding:14px 16px;background:var(--soft);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.more p,.more li{font-size:13.6px;color:var(--mut);line-height:1.5}
+.more b{color:var(--ink);font-weight:600}
+.more ul,.more ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.more .as{font-size:13.2px}
+.more .as span{color:var(--amb);font-weight:600}
+.more .stat{display:flex;gap:14px;align-items:center;background:#fff;border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px}
+.more .stat .num{font-size:22px;font-weight:700;color:var(--acc);white-space:nowrap;letter-spacing:-.01em}
+.more .stat p{font-size:13px}
+.more .stat .src{display:block;font-size:11.5px;color:var(--mut);opacity:.8;margin-top:2px}
+@media(max-width:600px){.more .stat{flex-direction:column;align-items:flex-start;gap:4px}}
+.more a.jump{color:var(--acc);font-weight:600;border-bottom:1px dashed var(--acc)}
+.close{align-self:flex-start;font:inherit;font-size:12.5px;font-weight:600;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px dashed var(--acc)}
+
+/* варианты внутри раскрытия */
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border-radius:10px;padding:8px 10px}
+.opt .k{font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 0;text-align:center;margin-top:1px}
+.opt.on .k{background:var(--acc);color:#fff}
+.opt.st .k{background:var(--sky);color:var(--deep)}
+.opt.no .k{background:#edf0f2;color:var(--mut)}
+.opt.bs .k{background:#ece5f5;color:#5d3f88}
+.opt.fn .k{background:#e6eef3;color:var(--deep)}
+.opt p{font-size:13.4px;color:var(--mut);line-height:1.45}
+.opt p b{color:var(--ink);font-weight:600}
+.opt.on p b{color:var(--acc)}
+.mt{width:100%;border-collapse:collapse;font-size:13.2px;background:#fff;border-radius:10px;overflow:hidden}
+.mt th{text-align:left;font-size:11.5px;font-weight:600;color:var(--mut);padding:7px 10px;border-bottom:1px solid var(--line)}
+.mt td{padding:6px 10px;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+.mt td:first-child{color:var(--ink)}
+.mt td.c{text-align:center;white-space:nowrap}
+.mt tr:last-child td{border-bottom:0}
+.mt tr.on td:first-child{font-weight:600;color:var(--acc)}
+.mt .gj{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:1px;line-height:1.35}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pill.on{background:var(--acc);color:#fff}.pill.st{background:var(--sky);color:var(--deep)}.pill.no{background:#edf0f2;color:var(--mut)}.pill.bs{background:#ece5f5;color:#5d3f88}
+
+.not{font-size:13.4px;color:var(--mut);line-height:1.5}
+.not b{color:var(--ink);font-weight:600}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0d2c40;color:#fff;border-radius:16px;padding:14px 20px}
+.next b{font-size:16px;font-weight:600}
+.next span{font-size:13px;color:#b9cbd7;text-align:right}
+.foot{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;padding:4px 8px}
+
+/* матрица */
+.mxl{display:none}
+.mxl{flex-direction:column;gap:4px}
+.mxl-h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.mxl-g{font-size:13px;font-weight:600;margin-top:6px}.mxl-g span{color:var(--mut);font-weight:400;font-size:12px;margin-left:4px}
+.mxl-i{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-radius:7px;padding:5px 8px;border-left:3px solid #d5dde2}
+.mxl-i b{display:block;font-size:13px;font-weight:600;line-height:1.25}
+.mxl-i small{display:block;font-size:11px;color:var(--mut);line-height:1.25}
+.mxl-i>span{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.mxl-i i{font-style:normal;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:99px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.mxl-i i.e{background:transparent}
+.mxl-i.go{background:#1d5f86;border-left-color:var(--acc)}.mxl-i.go b{color:#fff}.mxl-i.go small,.mxl-i.go>span{color:#cfe2ee}.mxl-i.go i{background:#fff;color:var(--acc)}
+.mxl-i.later{background:#dcebf4;border-left-color:#6fa3c3}
+.mxl-i.base{background:#f1ebf8;border-left-color:#7a5aa6}.mxl-i.base i{background:#7a5aa6}
+.mxl-i.no b{color:var(--mut);font-weight:500}
+.gm{display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 8px}
+.ax-y{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;color:var(--mut);text-align:center}
+.ax-x{grid-column:2;font-size:12px;font-weight:600;color:var(--mut);text-align:center}
+.gx{display:grid;grid-template-columns:32px repeat(5,minmax(0,1fr));gap:4px}
+.rl,.cn{font-size:12.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.cl{border-radius:10px;padding:5px;display:flex;flex-direction:column;gap:4px;min-height:36px}
+.z-go,.z-lt,.z-no{background:#eef2f4}
+.ch{background:#fff;border-radius:7px;padding:3px 6px 4px;border-left:3px solid #b4c0c8;position:relative}
+.ch b{display:block;font-size:12px;font-weight:600;line-height:1.25;padding-right:16px}
+.ch small{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}
+.ch i{position:absolute;right:4px;top:4px;font-style:normal;font-size:10px;font-weight:700;width:15px;height:15px;border-radius:99px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.ch.go{border-left-color:var(--acc);background:#1d5f86}.ch.go b{color:#fff}.ch.go small{color:#cfe2ee}.ch.go i{background:#fff;color:var(--acc)}
+.ch.later{background:#dcebf4;border-left-color:#6fa3c3}
+.ch.base{background:#f1ebf8;border-left-color:#7a5aa6}.ch.base i{background:#7a5aa6}
+.ch.no{background:#fff;border-left-color:#d5dde2}.ch.no b{color:var(--mut);font-weight:500}
+.lg{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.lg b{color:var(--ink);font-weight:600}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lgc{border-radius:7px;padding:4px 10px;border-left:3px solid;font-weight:600;color:var(--ink)}
+.lgc small{font-weight:400;color:var(--mut);font-size:11.5px}
+.lgc.go{background:#1d5f86;border-color:#1d5f86;color:#fff}.lgc.go small{color:#cfe2ee}
+.lgc.later{background:#dcebf4;border-color:#6fa3c3}
+.lgc.base{background:#f1ebf8;border-color:#7a5aa6}
+.lgc.no{background:#fff;border-color:#d5dde2;color:var(--mut)}
+.lgn{display:inline-flex;width:16px;height:16px;border-radius:99px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;font-style:normal}
+.solo{background:#fff;border-radius:14px}
+.solo>summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:13.6px;font-weight:600;color:var(--acc)}
+.solo>summary::-webkit-details-marker{display:none}
+.solo>summary::before{content:'+ ';}
+.solo[open]>summary::before{content:'− ';}
+.solo .more{margin:0 14px 14px}
+.chain summary.ord{grid-template-columns:26px 1.05fr 2.85fr 1fr 26px}
+@media (max-width:830px){.chain summary.ord{grid-template-columns:26px minmax(0,1fr)}}
+
+@media (max-width:1100px){.layout{grid-template-columns:200px minmax(0,1fr)}}
+@media (max-width:830px){
+ .layout{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+ .toc{position:sticky;top:0;z-index:50;border-radius:0;max-height:none;box-shadow:0 2px 12px rgba(13,44,64,.12);padding:0;gap:0}
+ .toc .who,.toc .tools,.toc .part,.toc a{display:none}
+ .toc .toc-btn{display:flex}
+ .toc.open{max-height:100vh;max-height:100dvh;overflow:auto}
+ .toc.open .part{display:block;padding:12px 16px 4px}
+ .toc.open a{display:flex;font-size:15px;padding:9px 16px;border-radius:0;line-height:1.3}
+ .toc.open a.on{background:var(--sky)}
+ .toc.open .toc-btn{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}
+ [id]{scroll-margin-top:56px}
+ table.mt,table.ag-t{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .page{border-radius:0;padding:18px 14px;box-shadow:none}
+ .hero h1{font-size:24px}
+ .ch-h{display:none}
+ .chain summary,.chain .row{grid-template-columns:26px minmax(0,1fr);gap:6px 10px}
+ .chain summary>*:not(.n),.chain .row>*:not(.n){grid-column:2}
+ .chain summary{padding-right:48px}
+ .chain summary::after{position:absolute;right:12px;top:12px}
+ .more{margin:0 10px 10px}
+ .gx{grid-template-columns:24px repeat(5,minmax(0,1fr))}
+ .ch small{display:none}
+ #matrix .gm,#matrix .mxl+.lg{display:none}
+ #matrix .mxl{display:flex}
+ .next{flex-direction:column;align-items:flex-start}.next span{text-align:left}
+}
+@media (max-width:600px){
+ .dia-s{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+ .dia-s svg{min-width:620px;max-height:none}
+ .dia-s::after{content:'Листайте схему вбок →';display:block;font-size:12px;color:var(--acc);font-weight:600;position:sticky;left:0}
+ table.mt,table.ag-t{display:block;overflow:visible;background:transparent;border-radius:0}
+ .mt thead,.mt tr:has(th),.ag-t tr:has(th){display:none}
+ .mt tbody,.ag-t tbody{display:flex;flex-direction:column;gap:6px}
+ .mt tr,.ag-t tr{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+ .mt td,.ag-t td{display:block;border:0!important;padding:2px 0}
+ .mt td:first-child,.ag-t td:first-child{font-weight:600;color:var(--ink);padding-bottom:4px}
+ .mt td.c{display:inline-block;text-align:left;margin-right:16px}
+ .mt td[data-l]:not(:first-child)::before,.ag-t td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';font-weight:600;color:var(--ink)}
+ .ag-t tr.grp{background:transparent;border:0;padding:8px 2px 0}
+ .ag-t .grp td{background:transparent!important;padding:0;font-size:12.5px}
+ .opt{grid-template-columns:minmax(0,1fr);gap:4px}
+ .opt .k{justify-self:start;padding:2px 10px}
+ .vs-ends{flex-wrap:wrap;gap:2px 10px}
+ .vs-ends span:nth-child(2){order:3;width:100%;text-align:center}
+ .vs-ends span:nth-child(1),.vs-ends span:nth-child(3){flex:1 1 0}.vs-ends span:nth-child(3){text-align:right}
+ .foot{flex-direction:column;gap:4px}
+}
+@media print{body{background:#fff}.toc{display:none}.layout{display:block;padding:0}.page{box-shadow:none;break-before:page}.more-l,.close{display:none}}
+.mxw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin:8px 0 6px}
+.mxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mq{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mq h4{margin:0 0 2px;font-size:12.5px}
+.mq.go{background:#1d5f86}.mq.go h4{color:#fff}
+.mq.nx{background:var(--sky)}.mq.nx h4{color:var(--acc)}
+.mq.wt{background:#e9eef1}.mq.wt h4{color:var(--mut)}
+.mq.no{background:#fbecea}.mq.no h4{color:#9b3b32}
+.mk{background:#fff;border-radius:8px;padding:6px 8px;font-size:12.5px;line-height:1.35}
+.mk b{display:block;font-size:13px}.mk span{color:var(--mut)}
+.mxa{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--mut);font-size:12px;padding:0 4px}
+.msc{display:grid;gap:8px;align-content:start}
+.mm{border-radius:12px;padding:9px 12px;background:#e9eef1;font-size:13px}
+.mm h4{margin:0 0 3px;font-size:12.5px}.mm ol{margin:0;padding-left:18px}
+.mm.mu{background:#1d5f86;color:#fff}.mm.mu li{color:#fff}.mm.sh{background:var(--sky)}.mm.sh h4{color:var(--acc)}
+.mm.wo{background:#fbecea}.mm.wo h4{color:#9b3b32}
+.mxf{font-size:12.5px;color:var(--mut)}
+@media(max-width:830px){.mxw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.mxg{grid-template-columns:minmax(0,1fr)}}
+
+.kd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.kh{display:flex;align-items:center;gap:10px}.kh h4{margin:0;font-size:15px}
+.kn{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.lb{margin:4px 0 0}.pr{margin:0;padding-left:18px}
+.road{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:8px;row-gap:6px}
+.rs{grid-row:1;grid-column:span 2;background:#e9eef1;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;position:relative}
+.road .rs:not(:nth-child(4))::after{content:"→";position:absolute;right:-9px;top:12px;color:var(--mut);font-size:13px}
+.rs.now{background:#1d5f86;color:#fff}.road .rs.now b,.road .rs.now .rn,.road .rs.now small{color:#fff}
+.rn{font-size:11px;font-weight:700;opacity:.7}.rs b{font-size:13.5px;line-height:1.25}.rs small{font-size:12px;color:var(--mut);line-height:1.35}
+.gate{grid-row:2;border:1px dashed #b4c0c8;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;color:var(--ink);display:flex;flex-direction:column;gap:1px;background:#fff}
+.gate span{font-size:11px;font-weight:600;color:var(--acc)}
+.g1{grid-column:2/4}.g2{grid-column:4/6}.g3{grid-column:6/8}
+.rnote{margin:2px 0 0;font-size:12px}.rs small.cond{margin-top:3px;padding-top:4px;border-top:1px dashed #b4c0c8;color:var(--ink)}
+@media(max-width:820px){.road{grid-template-columns:1fr}.rs,.gate,.g1,.g2,.g3{grid-row:auto;grid-column:1}.rs::after{display:none}}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--soft)}
+.shots figcaption{font-size:12.5px;color:var(--mut);line-height:1.35}
+.lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.b6{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--acc);background:var(--sky)}
+.b6:hover{background:#cfe2ee}.b6.pri{background:var(--acc);color:#fff}.b6.pri:hover{background:var(--deep)}
+.b6:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+.who6{display:flex;flex-wrap:wrap;gap:6px}.who6 span{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.wM,.st6.M{background:#efe9f7;color:#5d3f8a}.wC,.st6.C{background:#dcebf4;color:#174b6b}.wP,.st6.P{background:#eef0f2;color:#3d4a53}.wH,.st6.H{background:#e3f2e9;color:#2f7a4f}
+.path6{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.st6{border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:3px;position:relative}
+.st6 i{font-style:normal;font-size:11px;font-weight:700}
+.st6 b{font-size:14px;color:var(--ink)}.st6 small{font-size:12px;color:var(--ink);opacity:.8;line-height:1.35}
+.st6:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:10px;color:var(--mut);font-size:13px}
+.stairs6{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.sp{border-radius:12px 12px 6px 6px;color:#fff;padding:11px 12px;display:flex;flex-direction:column;gap:3px}
+.sp i{font-style:normal;font-size:11.5px;font-weight:600;opacity:.8}.sp b{font-size:14.5px;color:#fff}.sp span{font-size:12px;color:#d7e6ef;line-height:1.35}
+.sp.s1{min-height:110px;background:#5b8fae}.sp.s2{min-height:140px;background:#3f789b}.sp.s3{min-height:170px;background:#2a6589}.sp.s4{min-height:200px;background:#174b6b}
+@media(max-width:820px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.path6{grid-template-columns:1fr}.st6:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-13px}.stairs6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.res{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.res h4{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.res p{margin:0}
+.res.q{border-left-color:#c98a1b;background:var(--ambbg);border-color:#f1dfba}.res.q h4{color:var(--amb)}.res ol{margin:0}
+.res .pill{margin-right:6px}
+.k27{margin:4px 0 2px;font-size:13px;color:var(--mut)}.k27 b{color:var(--ink);font-weight:600}
+.k27s{margin:6px 0 2px;border:1px solid #e6e8ee}.chain .k27s>summary{display:block;padding:8px 12px;font-size:13px;color:var(--acc)}.chain .k27s>summary::after{display:none}.chain .k27s>summary:hover{background:none}.k27s .more{padding:0 12px 10px}.k27h{margin:8px 0 2px;font-size:13px}.k27d{margin:0 0 4px;padding-left:18px;font-size:13px;color:var(--mut)}.k27d b{color:var(--ink);font-weight:600}
+
+/* итог после B2B */
+.ab-new{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#8a5300;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+
+.mm.mu .ab-new{background:#f2b84b;color:#3d2600}
+.mm li.nw{font-weight:600}
+.mm.mu li.nw{color:#ffe7b0}
+.ab-key{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12.5px;color:var(--mut)}
+.lanes{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:6px 8px;align-items:stretch}
+.ln-h{font-size:12.5px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:2px;padding-right:4px}
+.ln-h small{font-weight:400;color:var(--mut);font-size:11.5px;line-height:1.3}
+.lc{border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:#e9eef1;position:relative}
+.lc i{font-style:normal;font-size:11px;font-weight:700;opacity:.7}
+.lc b{font-size:13px;line-height:1.25}
+.lc small{font-size:11.5px;color:var(--mut);line-height:1.3}
+.lc.now{background:#1d5f86;color:#fff}.lc.now small{color:#d7e6ef}.lc.now b{color:#fff}
+.lc.bs{background:#f1ebf8}
+.lc.st{background:var(--sky)}
+.lc.sm{border:2px dashed #6fa3c3;background:#fff}
+.lc.gap{background:none}
+.lc:not(.gap):not(:last-child)::after{content:"→";position:absolute;right:-8px;top:8px;color:var(--mut);font-size:12px}
+.lane-note{grid-column:2/-1;font-size:12.5px;color:var(--mut);border-top:1px dashed #b4c0c8;padding-top:6px}
+@media(max-width:830px){.lanes{grid-template-columns:1fr}.ln-h{padding-top:8px}.lc.gap{display:none}.lc::after{display:none}.lane-note{grid-column:1}}
+.lc:has(+ .gap)::after,.lc:has(+ .lane-note)::after{display:none}
+.lg2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12.5px;color:var(--mut);margin-top:4px}
+.lg2 span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:14px;border-radius:4px}
+.sw.now{background:#1d5f86}.sw.bs{background:#f1ebf8;border:1px solid #d9cdea}.sw.st{background:var(--sky)}.sw.sm{background:#fff;border:2px dashed #6fa3c3}
+.mk span.ab-new{color:#fff}
+
+/* две полосы: вид 3 */
+.vh{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.c-now{background:#1d5f86;color:#fff}.c-now .k,.c-now li{color:#d7e6ef}.c-now b{color:#fff}
+.c-bs{background:#f1ebf8}.c-st{background:var(--sky)}.c-sm{background:#fff;border:2px dashed #6fa3c3}
+.t{border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;position:relative}
+.t i{font-style:normal;font-size:11px;font-weight:700;opacity:.7}
+.t b{font-size:13.5px;line-height:1.25}
+.t ul{margin:2px 0 0;padding:0 0 0 14px;font-size:12px;line-height:1.35}
+.t li{margin:1px 0}
+.t .k{font-size:11.5px;color:var(--mut);margin-top:auto;padding-top:4px;border-top:1px solid rgba(0,0,0,.08)}
+.t.c-now .k{border-top-color:rgba(255,255,255,.3);color:#d7e6ef}
+.n2{display:inline-block;font-size:10px;font-weight:700;background:#f2b84b;color:#3d2600;border-radius:99px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+/* В3 */
+.v3{display:grid;grid-template-columns:1.25fr repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;gap:8px}
+.v3 .mvp{grid-column:1;grid-row:1/3}
+.v3 .base{grid-column:1/-1;grid-row:3;flex-direction:row;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.v3 .base ul{display:flex;flex-wrap:wrap;gap:2px 22px;padding-left:0;margin:0;list-style:none}.v3 .base li::before{content:"· ";color:var(--mut)}
+.v3 .lbl{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.v3 .t.p{grid-row:1}.v3 .t.m{grid-row:2}
+.v3 .end{grid-row:1;border:1px dashed #b4c0c8;border-radius:10px;font-size:12px;color:var(--mut);padding:9px 11px;display:flex;align-items:center}
+.lg3{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin-top:8px}
+@media(max-width:830px){.v3{grid-template-columns:1fr}.v3>*{grid-column:1!important;grid-row:auto!important}}
+
+.mu-x{margin:6px 0 0;padding-top:6px;border-top:1px solid rgba(255,255,255,.25);font-size:12.5px;line-height:1.4;color:#ffe7b0}
+
+/* Часть 4: как агент думает и говорит */
+/* часть 4: как агент думает и говорит */
+.ag-sum{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.ag-sum b{font-weight:600}
+.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ap>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ap .kh h4{font-size:14.5px;line-height:1.3}
+.ap .q{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ap p{font-size:13.4px;line-height:1.45;color:var(--ink)}
+.ap .num{font-size:21px;font-weight:700;color:var(--acc);letter-spacing:-.01em;line-height:1.15;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.ap .num.ag-n2{margin-top:2px;padding-top:4px;border-top:0}
+.ap .nt{font-size:12.5px;color:var(--mut);line-height:1.4}
+.ap details{margin:0 -4px -4px}
+.ap details>summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--acc);padding:4px}
+.ap details>summary::-webkit-details-marker{display:none}
+.ap details>summary::before{content:'+ '}
+.ap details[open]>summary::before{content:'− '}
+.ap details ul{margin:4px 0 0;padding:0 4px 0 20px;display:flex;flex-direction:column;gap:4px}
+.ap details li{font-size:12.8px;color:var(--mut);line-height:1.45}
+.ap details li b{color:var(--ink);font-weight:600}
+.ag-t{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}
+.ag-t th{text-align:left;font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.ag-t td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut);line-height:1.42}
+.ag-t td:first-child{color:var(--ink)}
+.ag-t td b{color:var(--ink);font-weight:600}
+.ag-t tr:last-child td{border-bottom:0}
+.ag-t .grp td{background:var(--sky);color:var(--deep);font-weight:600;font-size:12px}
+.ag-t .grp.no td{background:#fbecea;color:#9b3b32}
+.ag-t .grp.pr td{background:var(--ambbg);color:var(--amb)}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.who3>div{background:#fff;border-radius:10px;padding:10px 12px}
+.who3 h5{margin:0 0 4px;font-size:13px;color:var(--acc)}
+.who3 p{font-size:12.8px !important}
+.lad{display:flex;flex-direction:column;gap:6px}
+.lad>div{display:grid;grid-template-columns:26px 130px minmax(0,1fr);gap:10px;background:#fff;border-radius:10px;padding:8px 10px;align-items:start}
+.lad .n{display:inline-flex;width:22px;height:22px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;align-items:center;justify-content:center}
+.lad b{font-size:13px}
+.lad p{font-size:12.8px !important}
+/* голос */
+.vs-scale{background:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.vs-bar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#c8d6df,#1d5f86)}
+.vs-bar i{position:absolute;left:66.6%;top:-6px;width:20px;height:20px;border-radius:99px;background:#fff;border:4px solid var(--acc);transform:translateX(-50%)}
+.vs-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.vs-ends b{color:var(--ink)}
+.vs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs-two>div{background:#fff;border-radius:10px;padding:10px 12px}
+.vs-two h5{margin:0 0 4px;font-size:12.5px;color:var(--acc)}
+.vs-two ul{margin:0;padding-left:18px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.bubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bub{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.bub .sit{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.bub .say{background:var(--sky);color:var(--ink);border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:13.4px;line-height:1.42}
+.bub .say .btn{display:inline-block;margin-top:6px;margin-right:4px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--acc);color:#fff}
+.bub .say .btn.g{background:#fff;color:var(--acc)}
+.bub .how{font-size:12.3px;color:var(--mut);line-height:1.4}
+.voc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.voc>div{background:#fff;border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.35;color:var(--mut)}
+.voc>div b{display:block;color:var(--ink);font-size:13.4px}
+.voc>div.st2{background:#f6f8f9;border:1px dashed #c8d3da}
+.formula{background:#fff;border-radius:10px;padding:9px 12px;font-size:13.4px}
+.formula b{color:var(--acc)}
+.avoid{display:flex;flex-wrap:wrap;gap:6px}
+.avoid span{font-size:12.5px;background:#fff;border-radius:99px;padding:3px 10px;color:var(--mut)}
+.avoid span s{color:#9b3b32}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modes>div{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.modes h5{margin:0;font-size:13.4px}
+.modes .tg{align-self:flex-start}
+.modes p{font-size:12.8px;color:var(--mut);line-height:1.42}
+.modes p b{color:var(--ink);font-weight:600}
+#agent .src{font-size:12px;color:var(--mut);line-height:1.45}
+@media (max-width:830px){.ap,.bubs,.modes,.who3{grid-template-columns:1fr}.voc{grid-template-columns:1fr 1fr}.vs-two{grid-template-columns:1fr}.lad>div{grid-template-columns:26px minmax(0,1fr)}.lad>div>p{grid-column:2}}
+
+.ag-data{margin-top:auto;background:var(--soft);border-left:3px solid var(--acc);border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.ag-dl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.ag-dn{font-size:20px;font-weight:700;color:var(--acc);letter-spacing:-.01em;line-height:1.2;margin-top:4px}
+.ag-dt{font-size:12.6px !important;color:var(--ink) !important;line-height:1.4 !important}
+.ag-ds{font-size:11.5px;color:var(--mut);line-height:1.35}
+.ag-ds+.ag-dn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" id="toc">
+  <button type="button" class="toc-btn" aria-expanded="false"><span class="tb-i">☰</span><span class="tb-t">Содержание</span><span class="tb-c"></span></button>
+  <div class="who"><b>Ринат Хабибулин</b>Ход исследования для re:verse</div>
+  <a href="#top"><i></i>Коротко</a>
+  <a href="#s-0"><i>0</i>Как выбрал путь</a>
+  <div class="part">Часть 1. Частные лица, B2C</div>
+  <a href="#b2c"><i></i>Алмаз B2C</a>
+  <a href="#c-1"><i>1</i>Какие задачи смотрим</a>
+  <a href="#c-2"><i>2</i>Кому агент нужнее</a>
+  <a href="#c-3"><i>3</i>С кого начинаем</a>
+  <a href="#c-4"><i>4</i>Что обещаем</a>
+  <a href="#c-5"><i>5</i>Что входит в MVP</a>
+  <a href="#c-6"><i>6</i>Прототип MVP</a>
+  <div class="part">Часть 2. Бизнес, B2B</div>
+  <a href="#b2b"><i></i>Алмаз B2B</a>
+  <a href="#b-1"><i>1</i>Какой бизнес брать</a>
+  <a href="#b-2"><i>2</i>Задачи и рынки</a>
+  <a href="#b-3"><i>3</i>В каком порядке</a>
+  <a href="#b-4"><i>4</i>Фокус и отличие</a>
+  <div class="part">Часть 3. Матрица, порядок, итог</div>
+  <a href="#matrix"><i></i>Матрица 27 рынков</a>
+  <a href="#order"><i></i>В каком порядке берём рынки</a>
+  <a href="#after"><i></i>Итог: MVP и этапы</a>
+  <div class="part">Часть 4. Как агент думает и говорит</div>
+  <a href="#ag-ap"><i></i>Три подхода</a>
+  <a href="#ag-q"><i></i>Ответы на пять вопросов</a>
+  <a href="#ag-voice"><i></i>Голос и словарь агента</a>
+  <a href="#ag-teach"><i></i>Учит ли агент</a>
+  <div class="tools"><button type="button" data-all="1">Раскрыть всё</button><button type="button" data-all="0">Свернуть</button></div>
+</nav>
+
+<main class="main">
+
+<section class="page" id="top">
+  <div class="top"><span><b>Ринат Хабибулин</b>, ход исследования для re:verse</span><span>Декабрь 2026</span></div>
+  <div class="hero">
+    <div class="tag">Метод: двойной алмаз, два круга</div>
+    <h1>Как я пришёл к MVP: сначала задача и люди, потом решение</h1>
+    <p>Шаг 0: выбрал путь. Первый круг про частных лиц (B2C): от денежных задач людей до MVP. Второй круг про бизнес (B2B): проверяю самое крупное допущение первого и нахожу порядок рынков после старта.</p>
+  </div>
+  <section class="blk" id="s-0">
+    <div class="bh"><h2>Шаг 0. Как я выбрал, каким путём решать задание</h2><p class="sub">Вопрос: каким путём идти к MVP за 1–2 дня и без своих пользователей?</p></div>
+    <div class="opts">
+      <div class="opt no"><span class="k">не берём</span><p><b>От себя: рамка, путь пользователя, конкуренты, экраны.</b><br>Минусы: решение получается «от себя»; доступа к людям с проблемой нет; не отвечает на вопрос, как найти группы людей без своих пользователей</p></div>
+      <div class="opt on"><span class="k">выбрал</span><p><b>Двойной алмаз: от проблемы и групп людей к решению.</b> Единственный путь, который отвечает на вопрос, как сегментировать и собирать решение без своих пользователей.<br>Минусы: самый долгий при сроке 1–2 дня, поэтому каждый шаг ограничен по времени; интервью нет, заменяю отзывами и форумами</p></div>
+      <div class="opt no"><span class="k">не берём</span><p><b>От прототипа: сразу экраны одного сценария, конкуренты точечно.</b><br>Минусы: экраны без исследования можно обосновать только своим примером, это снова решение «от себя»; конкурентов видно не всех</p></div>
+    </div>
+    <p class="not"><b>Как шёл:</b> шаги «проблема, группа, ценность, требования» по методике AJTBD Ивана Замесина; путь пользователя, прототип и принципы агента сделал сам.</p>
+    <div class="as"><b style="color:var(--amb)">Главные допущения шага 0</b>
+      <ul style="margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px">
+        <li>Только частные лица (B2C): в условиях re:verse счёт открывают только частным лицам, компаниям нельзя (раздел 4). Это допущение проверяю во втором круге, <a class="jump" href="#b2b" style="color:var(--acc);font-weight:600;border-bottom:1px dashed var(--acc)">B2B</a>.</li>
+        <li>Отзывы и форумы показывают боли вместо интервью.</li>
+        <li>Список из 8 денежных задач покрывает главные боли. В отзывах искал и задачи вне списка.</li>
+        <li>Консьерж развивает финансового агента, а не отдельный продукт.</li>
+        <li>Первый рынок: ЕЭЗ целиком, без выбора одной страны.</li>
+        <li>Крипто не исследую.</li>
+      </ul></div>
+  </section>
+</section>
+
+<!-- ЧАСТЬ 1: B2C -->
+<section class="page" id="b2c">
+  <div class="top"><span><b>Часть 1</b>, частные лица (B2C)</span><span>1 из 4</span></div>
+  <div class="hero">
+    <div class="tag">Метод: двойной алмаз</div>
+    <h1>B2C: от денежных задач людей до MVP</h1>
+    <p>Пять шагов. У каждого вопрос, метод, ответ и крупное допущение. Ширина алмаза показывает, сколько вариантов было на столе.</p>
+  </div>
+
+  <section class="blk dia">
+    <div class="dia-s"><svg viewBox="0 0 790 284" role="img" aria-label="Двойной алмаз: первый, широкий, про задачу и людей, шаги 1–4; второй, узкий, про решение, шаги 5 и 6">
+      <polygon points="2,140 207,40 552,140 207,240" fill="#dcebf4"/>
+      <polygon points="556,140 650,80 746,140 650,200" fill="#1d5f86"/>
+      <line x1="207" y1="40" x2="207" y2="240" stroke="#fff" stroke-width="2"/>
+      <line x1="650" y1="80" x2="650" y2="200" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <g font-family="Geist,system-ui,sans-serif" text-anchor="middle">
+        <text x="120" y="182" font-size="14" fill="#5b6872" font-weight="500">расширяю</text>
+        <text x="345" y="182" font-size="14" fill="#5b6872" font-weight="500">сужаю</text>
+        <line x1="69" y1="107" x2="69" y2="28" stroke="#cfd9df"/>
+        <line x1="345" y1="80" x2="345" y2="28" stroke="#cfd9df"/>
+        <line x1="483" y1="120" x2="483" y2="28" stroke="#cfd9df"/>
+        <line x1="600" y1="112" x2="600" y2="28" stroke="#cfd9df"/>
+        <line x1="700" y1="111" x2="700" y2="28" stroke="#cfd9df"/>
+        <text x="69" y="20" font-size="16" font-weight="600" fill="#14202a">8 задач</text>
+        <text x="207" y="20" font-size="16" font-weight="600" fill="#14202a">15 групп</text>
+        <text x="345" y="20" font-size="16" font-weight="600" fill="#14202a">1 группа</text>
+        <text x="470" y="20" font-size="16" font-weight="600" fill="#14202a">1 обещание из 3</text>
+        <text x="618" y="20" font-size="16" font-weight="600" fill="#14202a">5 умений в Must</text>
+        <text x="745" y="20" font-size="16" font-weight="600" fill="#14202a">прототип</text>
+        <a href="#c-1"><circle cx="69" cy="140" r="12" fill="#1d5f86"/><text x="69" y="144.5" font-size="12" font-weight="600" fill="#fff">1</text></a>
+        <a href="#c-2"><circle cx="207" cy="140" r="12" fill="#1d5f86"/><text x="207" y="144.5" font-size="12" font-weight="600" fill="#fff">2</text></a>
+        <a href="#c-3"><circle cx="345" cy="140" r="12" fill="#1d5f86"/><text x="345" y="144.5" font-size="12" font-weight="600" fill="#fff">3</text></a>
+        <a href="#c-4"><circle cx="483" cy="140" r="12" fill="#1d5f86"/><text x="483" y="144.5" font-size="12" font-weight="600" fill="#fff">4</text></a>
+        <a href="#c-5"><circle cx="600" cy="140" r="12" fill="#fff"/><text x="600" y="144.5" font-size="12" font-weight="600" fill="#174b6b">5</text></a>
+        <a href="#c-6"><circle cx="700" cy="140" r="12" fill="#fff"/><text x="700" y="144.5" font-size="12" font-weight="600" fill="#174b6b">6</text></a>
+        <text x="277" y="272" font-size="16" font-weight="600" fill="#1d5f86">Какую задачу решаем и для кого</text>
+        <text x="650" y="272" font-size="16" font-weight="600" fill="#174b6b">Как решаем</text>
+      </g>
+    </svg></div>
+    <div class="chain">
+      <div class="ch-h"><span></span><span>Вопрос</span><span>Метод</span><span>Ответ</span><span>Допущение</span><span></span></div>
+
+      <details id="c-1"><summary><span class="n">1</span><h3>Какие денежные задачи смотрим?</h3><div class="fw">AJTBD по пайплайну Замесина</div><p><b>8 задач-кандидатов.</b> Смотрю шире поездок: консьерж не только поездки. Боли ищу по миру, рынок считаю по ЕЭЗ.</p><div class="as">Только частные лица, так в условиях re:verse</div></summary>
+      <div class="more">
+        <p><b>Откуда список.</b> Обещания re:verse на сайте и в условиях (перевод, обмен, бюджет, счета, налоги), задание (консьерж) и частая денежная задача, которую продукт не обещает (общие траты). Восьмую задачу «понять, что на всех счетах» добавил при сверке: это главное обещание продукта, а в списке его не было.</p>
+        <ul>
+          <li>Перевести деньги человеку, в том числе в другой валюте</li>
+          <li>Обменять валюту и выбрать, с какого счёта платить</li>
+          <li>Держать бюджет и копить на цели</li>
+          <li>Не пропускать счета и регулярные платежи</li>
+          <li>Рассчитаться по общим тратам</li>
+          <li>Поручить дело консьержу: поездка, мероприятие, услуга</li>
+          <li>Отложить на налоги и собрать документы</li>
+          <li>Понять, что с деньгами на всех счетах</li>
+        </ul>
+        <p><b>Решение.</b> Все задачи идут в исследование на равных. Если боли с поездками окажутся редкими, консьерж пойдёт вторым этапом. В отзывах искал и задачи вне списка.</p>
+        <p class="as"><span>Допущение.</span> Только частные лица: компаниям re:verse счёт не открывает (условия сервиса, раздел 4). Это допущение проверяю во втором круге, <a class="jump" href="#b2b">B2B</a>.</p>
+      </div></details>
+
+      <details id="c-2"><summary><span class="n">2</span><h3>Кому агент нужнее всего?</h3><div class="fw">7 критериев: боль, как решено сейчас, деньги и другие</div><p><b>15 групп</b> оценил вслепую, без учёта возможностей re:verse. Сначала рынок, потом возможности re:verse. Занятый рынок доказывает спрос.</p><div class="as">Боль видна по 3 329 отзывам, без интервью</div></summary>
+      <div class="more">
+        <p><b>Как нашёл и оценил группы.</b></p>
+        <ol>
+          <li>Собрал боли: 3 329 отзывов из сторов, Trustpilot, Reddit, форумов и открытых отчётов. По всему миру, без интервью.</li>
+          <li>Разложил по задачам. Группа это люди с одной задачей и одним критерием успеха, а не профессия или возраст. Вышло 10 групп про деньги и 5 про услуги консьержа.</li>
+          <li>Оценил группы по 7 критериям, по 5 баллов за каждый (боль, насколько плохо решено сейчас, деньги, спрос, размер, нужен ли агент, с чем войти на рынок). Оценка вслепую: две независимые модели ставили баллы, не зная про re:verse, чтобы не подгонять под продукт. Максимум 70.</li>
+          <li>Только после этого смотрел, чего не хватает re:verse, чтобы войти в группу.</li>
+        </ol>
+        <table class="mt"><thead><tr><th>Группа</th><th>Баллы из 70</th><th>Итог</th><th>Почему</th></tr></thead><tbody>
+          <tr><td>Свадьба, переезд, ремонт<span class="gj">Чтобы все подрядчики сработали к сроку</span></td><td class="c">56</td><td><span class="pill st">позже</span></td><td>Повод почти не повторяется: организатора свадьбы нанимали 15% пар</td></tr>
+          <tr class="on"><td>Работаю на себя<span class="gj">Понять, сколько из пришедших денег моё, а сколько налог</span></td><td class="c">55</td><td><span class="pill on">выбрал</span></td><td>Задача с каждым приходом денег; счёт и карманы у re:verse уже есть</td></tr>
+          <tr><td>Поездка для семьи<span class="gj">Чтобы всё сложилось и кто-то решал сбои</span></td><td class="c">54</td><td><span class="pill st">позже</span></td><td>Агент нужен больше всего, но бронь доверили бы ИИ только 12%. Этап 3</td></tr>
+          <tr><td>Дома сломалось<span class="gj">Найти мастера, который точно придёт</span></td><td class="c">51</td><td><span class="pill st">позже</span></td><td>77% семей говорят, что мастера трудно найти: агент найдёт не быстрее человека</td></tr>
+          <tr><td>Счета за дом<span class="gj">Оплатить всё вовремя и ничего дважды</span></td><td class="c">50</td><td><span class="pill st">позже</span></td><td>32% опоздавших забыли, у 40% не было денег; вторую причину закрывает план месяца. Этап 4</td></tr>
+          <tr><td>Денег в обрез<span class="gj">Дотянуть до зарплаты без минуса и штрафов</span></td><td class="c">48</td><td><span class="pill no">не берём</span></td><td>Самая сильная боль, но платить трудно: «€5 дорого, €2 платил бы»</td></tr>
+          <tr><td>Звонки и споры<span class="gj">Отдать их и забыть</span></td><td class="c">47</td><td><span class="pill no">не берём</span></td><td>Агент подходит отлично, но почти все голоса из США; платят ли в ЕЭЗ, нет данных</td></tr>
+          <tr><td>Близкие за границей<span class="gj">Чтобы деньги дошли в срок и без потерь</span></td><td class="c">45</td><td><span class="pill no">не берём</span></td><td>Wise и Remitly справляются; мешают проверки, их снимает партнёр, не агент</td></tr>
+          <tr><td>План на месяц<span class="gj">Понять, сколько тратить, чтобы хватило и на цели</span></td><td class="c">43</td><td><span class="pill st">позже</span></td><td>Отдельно за план почти не платят; для людей с неровным доходом это следующий шаг. Этап 2</td></tr>
+          <tr><td>Покупаю вещь<span class="gj">Взять выгодно и не выйти за бюджет</span></td><td class="c">40</td><td><span class="pill st">позже</span></td><td>«Хватит ли» уже есть в MVP; «где дешевле» бесплатно на сайтах сравнения</td></tr>
+          <tr><td>Мест нет<span class="gj">Получить билет или столик</span></td><td class="c">38</td><td><span class="pill no">не берём</span></td><td>Исход решает площадка: консьерж не даёт больше мест, чем у неё есть</td></tr>
+          <tr><td>Две валюты<span class="gj">Не терять на обмене</span></td><td class="c">37</td><td><span class="pill no">не берём</span></td><td>Людей мало, курс упоминают 2% недовольных отзывов о Wise, Revolut, Remitly</td></tr>
+          <tr><td>Запись<span class="gj">Занять время за минуту</span></td><td class="c">35</td><td><span class="pill no">не берём</span></td><td>Задача решена бесплатно: Doctolib, Planity; платит заведение</td></tr>
+          <tr><td>Делим траты<span class="gj">Честно делить общие расходы</span></td><td class="c">35</td><td><span class="pill no">не берём</span></td><td>Почти не платят: tricount отказался от платной версии</td></tr>
+          <tr><td>Общая картина<span class="gj">Видеть общую картину без таблиц</span></td><td class="c">34</td><td><span class="pill no">не берём</span></td><td>Боль слабая: раскладку зарплаты уже дают N26, Revolut, bunq</td></tr>
+        </tbody></table>
+        <p class="as"><span>Допущение.</span> Боль видна по отзывам, без интервью. Баллы подсказывают, что проверять первым, но спрос не доказывают.</p>
+      </div></details>
+
+      <details id="c-3"><summary><span class="n">3</span><h3>С кого начинаем?</h3><div class="fw">От частого к редкому</div><p><b>«Работаю на себя»</b>, а не поездка. Частое и простое раньше редкого и дорогого. Счёт, карманы и правила у re:verse уже есть.</p><div class="as">Доверие с денег перейдёт на поездки</div></summary>
+      <div class="more">
+        <p><b>Кто это.</b> Человек работает на себя, доход скачет, налог никто не удержал (фрилансер: дизайнер, репетитор, курьер и другие), бухгалтера нет. Пришла оплата: хочет отделить деньги на налог от своих и знать, сколько может тратить. Что важно, по порядку: хватит в день уплаты, верный процент, само без меня, цена.</p>
+        <div class="stat"><div class="num">16,7 млн</div><p>человек в ЕЭЗ в этой группе: работают на себя без сотрудников, без сельского хозяйства. Только первая группа: счёт re:verse открыт всем взрослым в ЕЭЗ, следующие этапы расширяют аудиторию.<span class="src">Евростат, 2025</span></p></div>
+        <p><b>Из чего выбирал.</b> Первая четвёрка по баллам:</p>
+        <div class="opts">
+          <div class="opt on"><span class="k">выбрал</span><p><b>Работаю на себя, 55.</b> Задача с каждым приходом денег, для входа у re:verse всё есть</p></div>
+          <div class="opt st"><span class="k">позже</span><p><b>Свадьба, переезд, ремонт, 56.</b> Повод почти не повторяется: организатора свадьбы нанимали 15% пар (Bodas.net, 2019)</p></div>
+          <div class="opt st"><span class="k">позже</span><p><b>Поездка для семьи, 54.</b> Агент нужен больше всего, но бронь доверили бы ИИ только 12% (lastminute, 2026)</p></div>
+          <div class="opt no"><span class="k">не берём</span><p><b>Денег в обрез, 48.</b> Самая сильная боль, но платить трудно: «€5 дорого, €2 платил бы» (отзыв о Dyme, 2025)</p></div>
+        </div>
+        <p><b>Почему.</b> 55 против 56 у «Свадьбы» не разница. Решает частота: задача возникает с каждым приходом, а не раз в жизни.</p>
+        <p class="as"><span>Допущение.</span> Доверие, заработанное на деньгах каждый месяц, перейдёт на поездки раз в год.</p>
+      </div></details>
+
+      <details id="c-4"><summary><span class="n">4</span><h3>Что обещаем?</h3><div class="fw">Критерии успеха, CJM, разрывы конкурентов</div><p><b>«Всегда знаю, сколько денег моих».</b> Из трёх обещаний взял А. Чем лучше других: «спроси перед любой тратой».</p><div class="as">За этот ответ заплатят, а не только за декларацию</div></summary>
+      <div class="more">
+        <p><b>Вопрос.</b> Какой результат человек покупает? Спрос доказан конкурентами. Ищу, почему выберут нас, а не их.</p>
+        <p><b>Как искал.</b></p>
+        <ol>
+          <li>Критерии успеха из отзывов и форумов группы, по порядку: хватило в день уплаты, верный процент, само без меня, цена.</li>
+          <li>Путь человека (CJM) из 8 шагов, от выставил счёт до срока уплаты. Ломается в трёх местах: процент наугад, остаток обманывает, в плохой месяц берёт из отложенного.</li>
+          <li>Конкуренты (Kontist, Accountable, Revolut AIR, Perplexity, bunq) уже обещают «сколько моё», значит, спрос есть. По их отзывам недорабатывают: работают в 1–2 странах (Kontist только Германия, Accountable Бельгия и Германия); путаются, когда доход и с работы, и свой; ошибаются в категориях трат; поддержка отвечает медленно.</li>
+        </ol>
+        <p><b>Отличие.</b> Никто не учитывает налог, счета и неровный доход вместе и не выполняет решение сразу. Отсюда «спроси перед любой тратой».</p>
+        <div class="opts">
+          <div class="opt on"><span class="k">выбрал</span><p><b>«Всегда знаю, сколько денег моих».</b> Пришла оплата: агент сам откладывает налог по проценту человека, учитывает ближайшие счета и показывает, сколько свободно. Перед любой тратой можно спросить: «Могу купить ноутбук за €900?» «Да, после этого свободно €200, налог не трогаем».</p></div>
+          <div class="opt st"><span class="k">позже</span><p><b>«Налог под ключ».</b> Считаем, откладываем и подаём декларацию. За это уже платят около €240 в год (Accountable, Kontist), но это правила каждой страны и ответственность за декларацию. Позже через партнёра.</p></div>
+          <div class="opt st"><span class="k">позже</span><p><b>«Ровная зарплата».</b> Из неровного дохода одна сумма в месяц: в хорошие месяцы копит подушку, в слабые доплачивает. Строится на той же основе.</p></div>
+        </div>
+        <p class="as"><span>Допущение.</span> Заплатят за ответ «сколько моих», а не только за готовую декларацию.</p>
+      </div></details>
+
+      <details id="c-5" class="d2"><summary><span class="n">5</span><h3>Что входит в MVP?</h3><div class="fw">Критическая цепочка работ по JTBD, RAT, MoSCoW</div><p><b>5 умений из Must</b>, дальше этапы: месяц, поездка, счета. Прототип в MagicPath.</p><div class="as">Это не налоговая консультация, лицензия не нужна</div></summary>
+      <div class="more">
+        <p><b>Вопрос.</b> Какой самый маленький набор проверяет обещание «Всегда знаю, сколько денег моих»?</p><section class="kd"><div class="kh"><span class="kn">1</span><h4>Что для меня MVP</h4></div><p>Не набор из минимума функций, а продукт для одной группы, который уже достаточно решает задачу, достаточно безопасен с деньгами и достаточно удобен, чтобы им пользовались без меня. Близко к пирамиде MVP Юсси Пасанена и SLC Джейсона Коэна (простой, любимый, законченный).</p><svg viewBox="-40 0 720 220" style="width:100%;max-width:700px;display:block;margin:6px 0 2px;font-family:var(--font)" role="img" aria-label="Пирамида MVP"><polygon points="0.0,188.0 230.0,188.0 201.2,145.5 28.8,145.5" fill="#1d5f86" stroke="#fff" stroke-width="2"/><polygon points="28.8,145.5 201.2,145.5 172.5,103.0 57.5,103.0" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="57.5,103.0 172.5,103.0 143.8,60.5 86.2,60.5" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="86.2,60.5 143.8,60.5 115.0,18.0 115.0,18.0" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="410.0,188.0 640.0,188.0 611.2,145.5 438.8,145.5" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="438.8,145.5 611.2,145.5 582.5,103.0 467.5,103.0" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="467.5,103.0 582.5,103.0 553.8,60.5 496.2,60.5" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><polygon points="496.2,60.5 553.8,60.5 525.0,18.0 525.0,18.0" fill="#e3e8eb" stroke="#fff" stroke-width="2"/><clipPath id="pyr"><polygon points="410,188 640,188 525.0,18"/></clipPath><rect x="499.0" y="18" width="52" height="170" fill="#1d5f86" clip-path="url(#pyr)"/><polygon points="410.0,188.0 640.0,188.0 611.2,145.5 438.8,145.5" fill="none" stroke="#fff" stroke-width="2"/><polygon points="438.8,145.5 611.2,145.5 582.5,103.0 467.5,103.0" fill="none" stroke="#fff" stroke-width="2"/><polygon points="467.5,103.0 582.5,103.0 553.8,60.5 496.2,60.5" fill="none" stroke="#fff" stroke-width="2"/><polygon points="496.2,60.5 553.8,60.5 525.0,18.0 525.0,18.0" fill="none" stroke="#fff" stroke-width="2"/><text x="320" y="171" text-anchor="middle" font-size="12" fill="#5b6872">работает</text><text x="320" y="128" text-anchor="middle" font-size="12" fill="#5b6872">надёжно и безопасно</text><text x="320" y="86" text-anchor="middle" font-size="12" fill="#5b6872">удобно</text><text x="320" y="43" text-anchor="middle" font-size="12" fill="#5b6872">приятно</text><text x="115.0" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14202a">Много функций, ни одна не доделана</text><text x="525.0" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5f86">Мало функций, каждая на всех слоях</text></svg><p style="font-size:12px">Пирамида MVP, Юсси Пасанен. Слева MVP только из нижнего слоя, справа срез через все слои: так собираю MVP.</p></section><section class="kd"><div class="kh"><span class="kn">2</span><h4>Как выбирал</h4></div>
+        <ol>
+          <li><b>Критическая цепочка работ по JTBD.</b> Шаги, без любого из которых результата нет: пришла оплата → отложить налог → увидеть, сколько свободно → спросить «могу ли потратить» → перевести → вовремя заплатить налог. В MVP только то, что закрывает эти шаги, остальное позже.</li>
+          <li><b>RAT.</b> Выписал 7 допущений и выбрал 3, которые могут закрыть идею. Для каждого план: дешёвая проверка до разработки и порог отказа. Сами проверки не проводил.
+            <ul>
+              <li>За ответ заплатят: 10 интервью и страница с ценами €9 и €12. Отказ, если нехватку вспомнили меньше 5 из 10 или выбирают только декларацию.</li>
+              <li>Примут оплату на счёт re:verse: попросить перевести одного клиента. Отказ, если согласны меньше 5 из 10.</li>
+              <li>Сумма верна: две недели вести 10 человек вручную. Отказ, если у большинства всплыл крупный платёж, который человек не назвал агенту.</li>
+            </ul>
+          </li>
+          <li><b>Сравнение с конкурентами.</b> Только откладывать налог и показывать свободное почти то же, что у Kontist и Accountable. Поэтому в MVP ещё ответ до траты, перевод и «пишет первым».</li>
+        </ol>
+        </section><section class="kd"><div class="kh"><span class="kn">3</span><h4>Что вошло: польза и сложность, MoSCoW</h4></div><div class="mxw">
+          <div class="mxg">
+            <div class="mq go"><h4>Проще и пользы больше: в MVP</h4>
+              <div class="mk"><b>Разбирает приход</b><span>«Это доход?», налог по проценту человека</span></div>
+              <div class="mk"><b>Отвечает до траты</b><span>«Ноутбук за €900? Хватит, останется €200»</span></div>
+              <div class="mk"><b>Пишет первым</b><span>на налог не хватает, скоро срок</span></div>
+              <div class="mk"><b>Видит другие банки</b><span>через Plaid, только чтение</span></div>
+              <div class="mk"><b>Переводит</b><span>сложнее остальных: ошибка стоит денег. Берём, иначе агент только советует</span></div>
+            </div>
+            <div class="mq nx"><h4>Сложнее и пользы больше: следующие этапы</h4>
+              <div class="mk"><b>2. План на месяц</b><span>нужна история приходов</span></div>
+              <div class="mk"><b>3. Поездка</b><span>нужны турфирма и живая поддержка</span></div>
+              <div class="mk"><b>4. Оплата счетов</b><span>связь с поставщиками, право платить</span></div>
+              <div class="mk"><b>Платежи из других банков</b><span>вместе со счетами</span></div>
+              <div class="mk"><b>Декларация</b><span>только через налогового партнёра</span></div>
+            </div>
+            <div class="mq wt"><h4>Проще, пользы меньше: подождёт</h4>
+              <div class="mk"><b>Обмен валюты через агента</b><span>у re:verse уже есть, этой группе нужен реже</span></div>
+            </div>
+            <div class="mq no"><h4>Сложнее, пользы меньше: не берём</h4>
+              <div class="mk"><b>Самим считать ставку налога</b><span>дорогая ошибка, риск консультации</span></div>
+              <div class="mk"><b>Кредиты и инвестиции</b><span>нужны лицензии</span></div>
+            </div>
+            <div class="mxa"><span>сделать проще</span><span>сделать сложнее →</span></div>
+          </div>
+          <div class="msc">
+            <div class="mm mu"><h4>Must: без этого не запускаем</h4><ol><li>Разбирает приход</li><li>Отвечает до траты</li><li>Переводит: подтверждение, Face ID, 15 секунд на отмену</li><li>Пишет первым</li><li>Видит другие банки</li></ol></div>
+            <div class="mm sh"><h4>Should: по желанию человека</h4><ol><li>Отдельный карман для налога</li></ol></div>
+            <div class="mm"><h4>Could: если останется время</h4><ol><li>Календарь платежей</li><li>Кнопки-подсказки в чате</li></ol></div>
+            <div class="mm wo"><h4>Won't: не делаю</h4><ol><li>Ставку налога и декларацию</li><li>План, поездки, оплату счетов, платежи из чужих банков: следующие этапы</li><li>Кредиты и инвестиции</li></ol></div>
+          </div>
+        </div>
+        <p class="mxf">Польза: как часто нужно и насколько больно без этого. Сложность: сколько нужно новых партнёров и чего стоит ошибка. Расставил по исследованию, людей не опрашивал.</p><p>Везде: режим «только чтение», лимиты, список всех действий агента.</p></section><section class="kd"><div class="kh"><span class="kn">4</span><h4>Что дальше и чем рискую</h4></div><p class="lb"><b>Этапы: Now / Next / Later с порогами.</b> Каждый этап это то же приложение плюс новое умение агента.</p><div class="road"><div style="order:0" class="rs now"><span class="rn">1</span><b>MVP</b><small>Свободные деньги: налог отложен, ответ до траты, перевод</small></div><div style="order:2" class="rs"><span class="rn">2</span><b>План на месяц</b><small>Хватит ли на жизнь и цель при неровном доходе, запас на худший месяц</small></div><div style="order:4" class="rs"><span class="rn">3</span><b>Поездка</b><small>Рейс и отель по накопленному: сначала по ссылке, потом через турфирму</small></div><div style="order:6" class="rs"><span class="rn">4</span><b>Оплата счетов</b><small>Счета из письма, оплата после «да», доверенным получателям до лимита</small><small class="cond">Берём, если человек платит вручную 3+ счёта в месяц</small></div><div style="order:1" class="gate g1"><span>Идём дальше, если</span>4 из 10 оставили откладывание налога после трёх приходов и платят</div><div style="order:3" class="gate g2"><span>Идём дальше, если</span>40% смотрят план и во второй месяц</div><div style="order:5" class="gate g3"><span>Идём дальше, если</span>по ссылке покупают хотя бы 10% поездок</div></div><p class="rnote">Пороги мои, уточню на пилоте.</p><ul class="pr"><li><b>Те же люди.</b> Новую аудиторию не покупаем: план продолжает «сколько моих», на поездку сначала копят.</li><li><b>Счета последние.</b> Там агент чаще всего двигает деньги, право платить получает, когда доказал, что верно считает.</li></ul><div class="as"><b style="color:var(--amb)">Главные допущения MVP</b>
+          <ul style="margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px">
+            <li><b>Это не налоговая консультация:</b> агент откладывает по проценту человека. Проверка: юрист в стране запуска.</li>
+            <li><b>Агенту доверят откладывать.</b> Отказ, если в бете после трёх приходов правило оставили меньше 4 из 10.</li>
+            <li><b>Подписка окупает агента.</b> Отказ, если партнёры и модель на человека дороже цены.</li>
+          </ul>
+        </div>
+        <p>На людях не проверял: есть прототип и план проверки.</p></section>
+      </div></details>
+      <details id="c-6" class="d2"><summary><span class="n">6</span><h3>Как выглядит прототип MVP?</h3><div class="fw">Кликабельный прототип в MagicPath, схема инструментов агента</div><p><b>Одно приложение:</b> главная, чат, «Мои деньги». Перевод с экраном подтверждения, Face ID и 15 секундами на отмену. Модель понимает, код считает, человек подтверждает.</p><div class="as">Экраны понятны без объяснений</div></summary>
+      <div class="more">
+        <p><b>Вопрос.</b> Как человек пользуется MVP и что агент делает сам, а что нет?</p>
+        <section class="kd"><div class="kh"><span class="kn">1</span><h4>Экраны MVP</h4></div>
+          <div class="shots">
+            <figure><img src="img/1h.jpg" alt="Главная: приход ждёт ответа «это доход?»" loading="lazy"><figcaption>Главная: пришло €2000, агент спрашивает «это доход?»</figcaption></figure>
+            <figure><img src="img/1m.jpg" alt="Мои деньги: из €2000 свободно €1100" loading="lazy"><figcaption>«Мои деньги»: из €2000 свободно €1100</figcaption></figure>
+            <figure><img src="img/1x2.jpg" alt="Перевод Анне: экран подтверждения" loading="lazy"><figcaption>Перевод Анне: проверь и подтверди</figcaption></figure>
+            <figure><img src="img/1p.jpg" alt="Профиль агента: что умеет и какие права" loading="lazy"><figcaption>Профиль агента: что умеет, права, журнал действий</figcaption></figure>
+          </div>
+          <div class="lk"><a class="b6 pri" href="https://designs.magicpath.ai/v1/warm-rock-8611?lang=ru">Открыть прототип ↗</a><a class="b6" href="https://designs.magicpath.ai/v1/warm-rock-8611?lang=ru&amp;scene=anna">Сцена перевода Анне ↗</a><span>Суммы и имена придуманы</span></div>
+        </section>
+        <section class="kd"><div class="kh"><span class="kn">2</span><h4>«Переведи Анне 100 евро»: кто что делает</h4></div>
+          <div class="who6"><span class="wM">Модель: понимает и объясняет</span><span class="wC">Код: считает и проверяет</span><span class="wP">Партнёр: проверяет и исполняет</span><span class="wH">Человек: подтверждает</span></div>
+          <div class="path6">
+            <div class="st6 M"><i>Модель</i><b>Понять</b><small>действие, имя, сумма</small></div>
+            <div class="st6 C"><i>Код</i><b>Найти и посчитать</b><small>Анна в получателях, свободно €1100, лимит, комиссия</small></div>
+            <div class="st6 P"><i>Партнёр</i><b>Проверить</b><small>имя по IBAN, мошенничество</small></div>
+            <div class="st6 H"><i>Человек</i><b>Подтвердить</b><small>экран перевода, Face ID</small></div>
+            <div class="st6 P"><i>Партнёр</i><b>Отправить</b><small>после 15 секунд, один раз, SEPA</small></div>
+          </div>
+          <p class="mxf">Модель не считает суммы и не отправляет деньги: «да» в чате ничего не отправляет. Партнёр: Equals (счета, получатели, SEPA, сверка имени, лимиты, журнал действий агента). Другие банки через Plaid, только чтение.</p>
+        </section>
+        <section class="kd"><div class="kh"><span class="kn">3</span><h4>Права агента растут по этапам</h4></div>
+          <div class="stairs6">
+            <div class="sp s1"><i>Этап 1, MVP</i><b>Видит и считает</b><span>свободные деньги; переводит только после Face ID</span></div>
+            <div class="sp s2"><i>Этап 2</i><b>Планирует</b><span>план на месяц и запас на худший месяц; новых прав на деньги нет</span></div>
+            <div class="sp s3"><i>Этап 3</i><b>Покупает поездку</b><span>сначала по ссылке, потом внутри через турфирму, после подтверждения</span></div>
+            <div class="sp s4"><i>Этап 4</i><b>Платит счета</b><span>после «да»; доверенным получателям до лимита сам</span></div>
+          </div>
+          <p class="mxf">Каждая ступень включается только с согласия человека и после порога из шага 5.</p>
+        </section>
+      </div></details>
+    </div>
+    <p class="not"><b>Не делаю:</b> ставку налога и декларацию (риск консультации), план, поездки, оплату счетов без человека и платежи из чужих банков (следующие этапы), кредиты и инвестиции (нужны лицензии). Деньги агент не двигает, налог только помечает.</p>
+  </section>
+
+  <a class="next" href="#b2b"><b>Дальше: бизнес (B2B)</b><span>Меняю допущение «только частные лица»</span></a>
+</section>
+
+<!-- ЧАСТЬ 2: B2B -->
+<section class="page" id="b2b">
+  <div class="top"><span><b>Часть 2</b>, бизнес и все рынки (B2B)</span><span>2 из 4</span></div>
+  <div class="hero">
+    <div class="tag">Методы: двойной алмаз, AJTBD, GE-McKinsey, польза против цены и риска, DHM, ERRC</div>
+    <h1>B2B: проверяю допущение «только частные лица»</h1>
+    <p>Цель: понять, стоит ли идти в бизнес, найти рынки после старта и порядок, в котором их брать.</p>
+  </div>
+
+  <section class="blk dia">
+    <div class="dia-s"><svg viewBox="0 0 690 284" role="img" aria-label="Второй двойной алмаз: расширяю до 27 рынков, сужаю до порядка по ключам, затем фокус">
+      <polygon points="2,140 345,30 552,140 345,250" fill="#dcebf4"/>
+      <polygon points="556,140 621,84 688,140 621,196" fill="#1d5f86"/>
+      <line x1="345" y1="30" x2="345" y2="250" stroke="#fff" stroke-width="2"/>
+      <line x1="621" y1="84" x2="621" y2="196" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <g font-family="Geist,system-ui,sans-serif" text-anchor="middle">
+        <text x="190" y="182" font-size="14" fill="#5b6872" font-weight="500">расширяю</text>
+        <text x="430" y="182" font-size="14" fill="#5b6872" font-weight="500">сужаю</text>
+                <line x1="207" y1="74" x2="207" y2="28" stroke="#cfd9df"/>
+        <line x1="483" y1="113" x2="483" y2="28" stroke="#cfd9df"/>
+        <line x1="621" y1="84" x2="621" y2="28" stroke="#cfd9df"/>
+        <line x1="69" y1="117" x2="69" y2="28" stroke="#cfd9df"/>
+        <text x="69" y="20" font-size="16" font-weight="600" fill="#14202a">беру B2B</text>
+        <circle cx="69" cy="140" r="9" fill="#fff" stroke="#1d5f86" stroke-width="3"/>
+        <text x="207" y="20" font-size="16" font-weight="600" fill="#14202a">5 групп</text>
+        <text x="345" y="20" font-size="16" font-weight="600" fill="#14202a">27 рынков</text>
+        <text x="483" y="20" font-size="16" font-weight="600" fill="#14202a">6 шагов</text>
+        <text x="621" y="20" font-size="16" font-weight="600" fill="#14202a">1 стратегия</text>
+        <a href="#b-1"><circle cx="207" cy="140" r="12" fill="#1d5f86"/><text x="207" y="144.5" font-size="12" font-weight="600" fill="#fff">1</text></a>
+        <a href="#b-2"><circle cx="345" cy="140" r="12" fill="#1d5f86"/><text x="345" y="144.5" font-size="12" font-weight="600" fill="#fff">2</text></a>
+        <a href="#b-3"><circle cx="483" cy="140" r="12" fill="#1d5f86"/><text x="483" y="144.5" font-size="12" font-weight="600" fill="#fff">3</text></a>
+        <a href="#b-4"><circle cx="621" cy="140" r="12" fill="#fff"/><text x="621" y="144.5" font-size="12" font-weight="600" fill="#174b6b">4</text></a>
+        <text x="277" y="272" font-size="16" font-weight="600" fill="#1d5f86">Какие рынки выбрать и в каком порядке</text>
+        <text x="621" y="272" font-size="16" font-weight="600" fill="#174b6b">Чем отличаемся</text>
+      </g>
+    </svg></div>
+    <div class="chain">
+      <div class="ch-h"><span></span><span>Вопрос</span><span>Метод</span><span>Ответ</span><span>Допущение</span><span></span></div>
+
+      <details id="b-1"><summary><span class="n">1</span><h3>Какой бизнес брать?</h3><div class="fw">AJTBD, 4 вопроса отбора, TAM/SAM/SOM</div><p><b>В B2B целиком не идём.</b> Входим через соло: фрилансеры и ИП без сотрудников, личный и рабочий счёт в одном агенте.</p><div class="as">re:verse сможет открыть счёт бизнесу</div></summary>
+      <div class="more">
+        <p><b>Как искал.</b></p>
+        <ol>
+          <li>Группы по главной задаче и критериям успеха (AJTBD), а не по размеру фирмы: 5 групп. Смотрел, кто решает о покупке: у соло 1–2 человека, у фирм от 10 человек 3–4 роли.</li>
+          <li>4 вопроса отбора к каждой группе (добавим ли заметную ценность, заработаем ли, создадим ли спрос, хватит ли размера) и жёсткий запрет: можно ли открыть счёт.</li>
+          <li>Размер рынка, оценки: весь (TAM) около €9,4 млрд в год, можем обслужить (SAM) около €0,9 млрд, взять за 3 года (SOM) €1–1,5 млн.</li>
+          <li>Конкуренты по набору, из которого выбирают (Consideration Set): прямые (Qonto, Finom, Revolut Business), косвенные (бухгалтер, банк и таблица), «под ключ» (Accountable, Xolo). Интервью не было: сайты, отчёты, цены.</li>
+        </ol>
+        <p><b>Итог шага: сузить (NARROW).</b> В B2B целиком не идём, входим узко через соло.</p>
+        <ul>
+          <li><b>У многих соло два счёта, личный и рабочий.</b> Во Франции и Португалии отдельный счёт для части из них обязателен по закону, в Германии и Нидерландах смешивать не дают банки.</li>
+          <li><b>Сейчас считают вручную.</b> Сколько из заработанного можно забрать себе после налога, человек сводит сам в двух приложениях и таблице.</li>
+          <li><b>Конкуренты видят одну сторону.</b> Бизнес-банки вроде Qonto видят рабочий счёт, но не личный. Агента, который видит оба, не нашли.</li>
+          <li><b>Рынок около €3,9 млрд в год</b> (оценка: число соло × около €200 в год, которые они платят за счёт и инструменты).</li>
+        </ul>
+        <p><b>Из чего выбирал.</b> Делил по главным задачам и критериям успеха, а не по размеру фирмы.</p>
+        <div class="opts">
+          <div class="opt on"><span class="k">выбрал</span><p><b>Соло, около €3,9 млрд.</b> Решает один человек, достаём каналами B2C. Только здесь заметное отличие: личные и рабочие деньги в одном агенте</p></div>
+          <div class="opt st"><span class="k">позже</span><p><b>Микро, 2–9 человек, около €5,0 млрд.</b> Денег больше, но агент с подтверждением и MCP у бизнес-банков уже есть, переход тянет зарплаты и бухгалтерию</p></div>
+          <div class="opt fn"><span class="k">внутри соло</span><p><b>Деньги в разных валютах: платят из-за рубежа.</b> Отдельно не берём: размер не знаем, Wise и Revolut сильнее. Для соло агент сам принимает валюту (23 у Equals) и считает, сколько моих</p></div>
+          <div class="opt no"><span class="k">не берём</span><p><b>Малые, 10–49 человек, около €2,9 млрд.</b> Решают 3–4 роли, нужен отдел продаж и полгода на сделку</p></div>
+          <div class="opt fn"><span class="k">канал</span><p><b>Бухгалтерские фирмы.</b> Счёт им не продать, но они советуют клиентам, где держать деньги</p></div>
+        </div>
+        <p>Вывод: предлагаем как «бизнес-карман» для тех, кто уже пришёл через B2C, а не как отдельный банк для бизнеса.</p>
+        <p class="as"><span>Допущение.</span> re:verse сможет открыть счёт бизнесу. Сейчас по условиям сервиса компаниям нельзя, вопрос к re:verse.</p>
+      </div></details>
+
+      <details id="b-2"><summary><span class="n">2</span><h3>Какие задачи и рынки брать?</h3><div class="fw">Матрица GE-McKinsey, 27 рынков</div><p><b>Идём в 2:</b> «сколько из прихода моё» и «развести личные и рабочие». Позже 12, база 4, не делаем 9.</p><div class="as">Рынок живой, если конкурентам уже платят</div></summary>
+      <div class="more">
+        <p><b>Как оценивал.</b></p>
+        <ul>
+          <li><b>Рынок это задача плюс люди, у которых она есть.</b> Собрал 27: 11 про личные деньги, 8 консьерж, 8 бизнес. Покрыты все 15 групп B2C.<ul class="k27"><li><b>Личные деньги, 11:</b> сколько из прихода моё, хватит ли на трату, налог скоро: хватит ли, перевести человеку, дотянуть до конца месяца, оплатить счета, выставить счёт и получить оплату, подписки и договоры, деньги близким за границу, денег в обрез, общая картина.</li><li><b>Консьерж, 8:</b> купить вещь, поездка, свадьба, переезд, ремонт, мастер на дом, билет, где мест нет, обычная запись, делить общие расходы, доход в одной валюте и траты в другой.</li><li><b>Бизнес, 8:</b> налог бизнеса: отложить и подать, выставить счёт клиенту, добиться оплаты, хватит до конца квартала, оплатить поставщику, учёт для бухгалтера, развести личные и рабочие, карты и траты команды.</li></ul><details class="solo k27s"><summary>Что за каждый рынок</summary><div class="more"><p class="k27h"><b>Личные деньги, 11</b></p><ul class="k27d"><li><b>Сколько из прихода моё:</b> работающий на себя после каждой оплаты гадает, сколько оставить на налог.</li><li><b>Хватит ли на трату:</b> перед покупкой понять, хватит ли денег с учётом налога и обязательных платежей.</li><li><b>Налог скоро: хватит ли:</b> перед сроком налога или взносов боится, что денег не хватит.</li><li><b>Перевести человеку:</b> «переведи Анне 100 евро»: базовое действие для любого клиента.</li><li><b>Дотянуть до конца месяца:</b> ведут бюджет: сколько можно тратить в неделю, чтобы хватило на обязательное и цели.</li><li><b>Оплатить счета:</b> квартира, свет, страховки, сад: оплатить вовремя и не дважды.</li><li><b>Выставить счёт и получить оплату:</b> работающий на себя выставляет счёт, ждёт оплату, напоминает должнику.</li><li><b>Подписки и договоры:</b> забытые подписки, споры с оператором, возвраты: отдать и забыть.</li><li><b>Деньги близким за границу:</b> регулярно шлют родным в другую страну: в срок, без потерь на курсе.</li><li><b>Денег в обрез:</b> дотянуть до дохода без минуса и штрафов. Рынок большой, платят мало.</li><li><b>Общая картина:</b> деньги в нескольких банках, хотят видеть всё сразу. Боль слабая.</li></ul><p class="k27h"><b>Консьерж, 8</b></p><ul class="k27d"><li><b>Купить вещь:</b> выбрать технику или мебель, не переплатить и понять, по карману ли.</li><li><b>Поездка:</b> бронирует билеты и жильё на компанию, при сбое пусть решает кто-то другой.</li><li><b>Свадьба, переезд, ремонт:</b> 5–15 подрядчиков к одной дате, задатки и сроки, бюджет не должен уплыть.</li><li><b>Мастер на дом:</b> что-то сломалось: быстро найти мастера, который точно придёт, по честной цене.</li><li><b>Билет, где мест нет:</b> концерт, ресторан, врач: поймать отмену или свободное место.</li><li><b>Обычная запись:</b> врач, парикмахер, столик: записаться за минуту, без звонков.</li><li><b>Делить общие расходы:</b> пары и соседи с раздельными деньгами: честно делить аренду и продукты.</li><li><b>Доход в одной валюте, траты в другой:</b> удалёнщики с клиентами за рубежом теряют на обмене и не замечают.</li></ul><p class="k27h"><b>Бизнес, 8</b></p><ul class="k27d"><li><b>Налог бизнеса: отложить и подать:</b> соло и ИП с бизнес-счётом откладывают НДС и налог, подают вовремя.</li><li><b>Выставить счёт клиенту:</b> быстро выставлять счета, в части стран ЕС с 2026–2028 электронные.</li><li><b>Добиться оплаты:</b> клиент платит с задержкой: напоминать, сверять, не терять на должниках.</li><li><b>Хватит до конца квартала:</b> компания до 50 человек заранее видит кассовый разрыв.</li><li><b>Оплатить поставщику:</b> проверить реквизиты входящих счетов, платить пачкой, не дважды.</li><li><b>Учёт для бухгалтера:</b> каждый месяц собрать чеки и отдать учёт бухгалтеру без штрафов.</li><li><b>Развести личные и рабочие:</b> счета дела и личный в разных банках: видеть всё и сколько можно забрать себе.</li><li><b>Карты и траты команды:</b> карты сотрудникам: лимиты, правила, сбор чеков.</li></ul></div></details></li>
+          <li><b>Привлекательность, от 0 до 3:</b> размер, рост и запуски по годам, доказан ли спрос деньгами, насколько рынок занят, сила боли.</li>
+          <li><b>Сила, от 0 до 3:</b> наши шансы против лучшего игрока ЕЭЗ с тем, что у re:verse есть сегодня.</li>
+        </ul>
+        <div class="res"><h4>Вывод шага: что делаем с 27 рынками</h4><p><span class="pill on">берём сейчас: 2 рынка</span></p><ul class="k27d"><li><b>«Сколько из прихода моё»</b> (привлекательность 2,5, сила 2). Рынок большой, а занят меньше чем на 1%: лучший игрок, Accountable, работает только в двух странах.</li><li><b>«Развести личные и рабочие деньги»</b> (2 и 2). Никто не показывает личный и рабочий счёт в одном месте: бизнес-банки видят только рабочий.</li></ul><p><b>Почему именно эти два.</b> Только у них обе оценки от 2, это правило «берём сейчас». И это один продукт для одного человека, который работает на себя: агент считает, сколько из прихода его, сразу по личному и рабочему счёту.</p>
+        <p><span class="pill st">берём позже: 12 рынков</span>Рынок интересный, но силы не хватает: нужен партнёр, договор или своя разработка. Что именно, разобрано в шаге 3.</p>
+        <p><span class="pill bs">база: 4 рынка</span>Перевод, общая картина, валюты, подписки. По оценкам ниже правила: за них отдельно не платят, выручки они не дадут. Но делать их всё равно нужно: они есть у каждого банка, и без них агент выглядит недоделанным. Это обязательный минимум, а не источник денег. Сюда же MCP на чтение: это не рынок, а способ доступа к данным, поэтому среди 27 его нет. У бизнес-банков он уже есть, так что тоже база; идёт в MVP вместе с переводом (шаг 0 в порядке рынков).</p>
+        <p><span class="pill no">не делаем: 9 рынков</span>Самые привлекательные рынки бизнеса (счета клиентам, добиться оплаты, учёт для бухгалтера) закрыты тем, чего у нас нет: инструмента счетов, e-фактуры, бухгалтерии.</p></div>
+        <p><a class="jump" href="#matrix">Матрица, правило и причина по каждому рынку</a></p>
+        <p class="as"><span>Допущение.</span> Спрос на 27 рынках на людях не проверял. Рынок считаю живым, если там уже платят конкурентам, он растёт и запускаются новые игроки. Платят часто за то, чего у нас нет, поэтому нашу силу оценивал отдельной осью. Баллы обеих осей ставил сам по данным, без формулы.</p>
+      </div></details>
+
+      <details id="b-3"><summary><span class="n">3</span><h3>В каком порядке брать отложенные рынки?</h3><div class="fw">Ключи: что нужно, чтобы начать; польза против цены и риска</div><p><b>6 шагов</b>, каждый начинаем, когда есть ключ: партнёр, договор или своя разработка.</p><div class="as">Цен партнёров в открытом доступе почти нет</div></summary>
+      <div class="more">
+        <p><b>Как считал.</b> У каждого рынка «позже» нашёл ключ: условие, без которого он не станет «идём». Это партнёр, договор, ответ Equals или своя разработка. Ключ не фича, он открывает фичи: ключ «налоговый партнёр» открывает «подаём декларацию за человека». Вышло 10 ключей. По каждому смотрел, какие рынки поднимает и сколько там денег, цену и срок, риск, насколько уверен. Порядок качественный, без формулы.</p>
+        <div class="res"><h4>Вывод шага: порядок отложенных рынков</h4><p><b>Итог.</b> Ответ Equals идёт вторым: почти ничего не стоит, решает четыре рынка. Налоговый партнёр самый ценный, но идёт после своего расчёта налога: так меньше риск, и к партнёру приходим с проверенным расчётом.</p>
+        <p><a class="jump" href="#order">Шаги по порядку, ключ и рынки у каждого</a></p></div>
+        <div class="res q"><h4>Чего не знаю: 5 фактов решают порядок</h4>
+        <ol>
+          <li>Даёт ли Equals счёт для дела и какая цена обмена. Решает шаг 2 и налог бизнеса. Спросить re:verse.</li>
+          <li>Можно ли платить налог со счёта Equals и в каких странах он открывает счета. Решает страну и место шага 4. Спросить re:verse.</li>
+          <li>Условия налогового партнёра с подачей: API, цена, срок. Решает срок шага 4. Поиск, потом переговоры.</li>
+          <li>Какую долю re:verse получает с остатков и карты. Если дают, «Дотянуть до конца месяца» почти бесплатен. Спросить re:verse.</li>
+          <li>Цена чтения бизнес-счетов (Plaid, Enable Banking, Tink). Решает срок шага 3. Поиск.</li>
+        </ol></div>
+        <p class="as"><span>Допущение.</span> Цен партнёров в открытом доступе почти нет, почти всё знает re:verse. Сила рынка после ключа это моя оценка, не формула.</p>
+      </div></details>
+
+      <details id="b-4" class="d2"><summary><span class="n">4</span><h3>На чём сфокусироваться и чем отличаться?</h3><div class="fw">DHM Биддла и ERRC</div><p><b>Стратегия одна:</b> «сколько моих» с налогом по всем банкам. В старт 3 фичи: будущие списания, прогноз по дням, приходы от клиентов.</p><div class="as">Защита средняя и растёт с историей человека</div></summary>
+      <div class="more">
+        <p><b>Вопрос.</b> Рынков 27, фич десятки. Что из этого стратегия, а что просто фичи?</p>
+        <p><b>DHM Гибсона Биддла.</b> У каждой фичи три вопроса: радует ли человека (Delight), трудно ли скопировать (Hard to copy), приносит ли деньги (Margin). Стратегия там, где все три «да».</p>
+        <ul>
+          <li><b>Стратегия одна:</b> ответ «сколько моих» с налогом по всем банкам для человека, который работает на себя. Остальное база, деньги через партнёра потом или не фокус.</li>
+          <li><b>Защита пока средняя:</b> банк не покажет деньги в чужих банках, а правила человека и налоговая история копятся у нас. Раскладка прихода сама по себе не отличие.</li>
+          <li><b>Рынки вне ядра это новые поводы спросить ядро, а не новые фичи.</b> В 7 рынках наше сильное место одно: «хватит ли после налога и счетов» и «пишет первым».</li>
+        </ul>
+        <p><b>ERRC: что создать и что повысить.</b></p>
+        <div class="opts">
+          <div class="opt on"><span class="k">создать</span><p><b>Новых фич нет.</b> Отличие в трёх вещах, которых нет ни у кого: пишет первым о нехватке до срока; «хватит ли после налога и счетов» до траты; один агент над личным и рабочим счётом</p></div>
+          <div class="opt st"><span class="k">повысить</span><p><b>Три фичи в ядро:</b> сам находит будущие списания и счета, прогноз по дням до следующего прихода, ожидаемые приходы от клиентов. У лучшего конкурента первые две есть, по третьей нет данных</p></div>
+          <div class="opt bs"><span class="k">база</span><p><b>Подписки остаются в базе</b>, траты по категориям не в MVP</p></div>
+        </div>
+        <p><b>Условие.</b> Свой расчёт налога раньше шага 3 только после ответа юриста, считается ли он консультацией.</p>
+        <p class="as"><span>Допущение.</span> Защита средняя и растёт с историей человека: чем дольше он с нами, тем больше правил и налоговой истории у агента.</p>
+        <p><a class="jump" href="#after">Что это меняет в MVP: итог в части 3</a></p>
+      </div></details>
+    </div>
+    <p class="not"><b>Не делаю:</b> свою подачу налога и бухгалтерию (только через партнёра), счета клиентам и e-фактуры (нет инструмента), малый бизнес с командами (нужен отдел продаж).</p>
+  </section>
+
+  <div class="next"><b>Итог обоих кругов: человек и обещание те же, ядро шире, порядок по шагам</b><span>Подавать налог начнём, когда считаем верно, люди просят и есть партнёр</span></div>
+</section>
+
+<!-- ЧАСТЬ 3: МАТРИЦА И ПОРЯДОК -->
+<section class="page" id="matrix">
+  <div class="top"><span><b>Часть 3</b>, что вышло на матрице (B2B)</span><span>3 из 4</span></div>
+  <div class="hero">
+    <div class="tag">Метод: матрица GE-McKinsey</div>
+    <h1>27 рынков на двух осях: где идём, что позже, что не делаем</h1>
+    <p>Подробность шага 2. Оценка от 0 до 3: привлекательность рынка (размер, рост, платят ли, сколько занято, боль) и наша сила против лучшего игрока ЕЭЗ.</p>
+  </div>
+
+  <section class="blk">
+    <div class="bh"><h2>Итог матрицы</h2></div>
+    <div class="gm"><div class="ax-y">Привлекательность рынка</div><div class="gx"><div class="rl">3</div><div class="cl z-no"></div><div class="cl z-no"><div class="ch later"><i>4</i><b>Отложить и подать НДС и налог бизнеса</b><small>Accountable, Norman, Indy</small></div></div><div class="cl z-lt"></div><div class="cl z-lt"></div><div class="cl z-go"></div><div class="rl">2,5</div><div class="cl z-no"><div class="ch no"><b>Учёт для бухгалтера</b><small>Pennylane</small></div></div><div class="cl z-no"><div class="ch no"><b>Счёт и оплата (соло)</b><small>Qonto</small></div><div class="ch no"><b>Счёт клиенту</b><small>Qonto, Pennylane</small></div><div class="ch no"><b>Добиться оплаты</b><small>Finom, Norman</small></div></div><div class="cl z-lt"><div class="ch later"><i>3</i><b>Налог скоро: хватит ли</b><small>Norman</small></div></div><div class="cl z-lt"><div class="ch later"><i>3</i><b>Хватит до конца квартала</b><small>Qonto</small></div></div><div class="cl z-go"><div class="ch go"><i>1</i><b>Сколько из прихода моё</b><small>Accountable</small></div></div><div class="rl">2</div><div class="cl z-no"><div class="ch no"><b>Карты команды</b><small>Qonto, Payhawk</small></div></div><div class="cl z-no"><div class="ch no"><b>Мастер на дом</b><small>MyHammer</small></div></div><div class="cl z-lt"><div class="ch later"><i>2</i><b>Деньги близким за границу</b><small>Wise</small></div><div class="ch later"><i>5</i><b>Купить вещь</b><small>idealo</small></div><div class="ch later"><i>5</i><b>Поездка</b><small>Booking.com</small></div><div class="ch later"><i>2</i><b>Оплатить подрядчику</b><small>Qonto</small></div></div><div class="cl z-lt"><div class="ch later"><i>3</i><b>Хватит ли на трату</b><small>Finanzguru</small></div><div class="ch later"><i>5</i><b>Дотянуть до конца месяца</b><small>Finanzguru</small></div><div class="ch later"><i>5</i><b>Денег в обрез</b><small>Finanzguru</small></div><div class="ch later"><i>5</i><b>Оплатить счета</b><small>Finanzguru, bunq</small></div><div class="ch later"><i>5</i><b>Свадьба, переезд, ремонт</b><small>Bodas.net</small></div></div><div class="cl z-go"><div class="ch go"><i>1</i><b>Развести личные и рабочие</b><small>Revolut Pro</small></div></div><div class="rl">1,5</div><div class="cl z-no"><div class="ch no"><b>Обычная запись</b><small>Doctolib, TheFork</small></div></div><div class="cl z-no"></div><div class="cl z-no"><div class="ch base"><b>Общая картина</b><small>Finanzguru, Finary</small></div><div class="ch base"><b>Подписки и договоры</b><small>Finanzguru, Dyme</small></div></div><div class="cl z-lt"><div class="ch base"><i>2</i><b>Доход в одной валюте, траты в другой</b><small>Wise</small></div></div><div class="cl z-lt"></div><div class="rl">1</div><div class="cl z-no"></div><div class="cl z-no"><div class="ch no"><b>Делить расходы</b><small>Tricount, Tikkie</small></div><div class="ch no"><b>Билет, где мест нет</b><small>DICE</small></div></div><div class="cl z-no"><div class="ch base"><b>Перевести человеку</b><small>Revolut</small></div></div><div class="cl z-no"></div><div class="cl z-lt"></div><div></div><div class="cn">0</div><div class="cn">0,5</div><div class="cn">1</div><div class="cn">1,5</div><div class="cn">2</div></div><div class="ax-x">Наша сила против лучшего игрока ЕЭЗ →</div></div>
+    <div class="mxl"><div class="mxl-h"><span>шаг, рынок, лучший игрок</span><span>привл. · сила</span></div><div class="mxl-g">Идём <span>2</span></div><div class="mxl-i go"><i>1</i><div><b>Сколько из прихода моё</b><small>Accountable</small></div><span>2,5 · 2</span></div><div class="mxl-i go"><i>1</i><div><b>Развести личные и рабочие</b><small>Revolut Pro</small></div><span>2 · 2</span></div><div class="mxl-g">Позже <span>12</span></div><div class="mxl-i later"><i>2</i><div><b>Деньги близким за границу</b><small>Wise</small></div><span>2 · 1</span></div><div class="mxl-i later"><i>2</i><div><b>Оплатить подрядчику</b><small>Qonto</small></div><span>2 · 1</span></div><div class="mxl-i later"><i>3</i><div><b>Хватит до конца квартала</b><small>Qonto</small></div><span>2,5 · 1,5</span></div><div class="mxl-i later"><i>3</i><div><b>Налог скоро: хватит ли</b><small>Norman</small></div><span>2,5 · 1</span></div><div class="mxl-i later"><i>3</i><div><b>Хватит ли на трату</b><small>Finanzguru</small></div><span>2 · 1,5</span></div><div class="mxl-i later"><i>4</i><div><b>Отложить и подать НДС и налог бизнеса</b><small>Accountable, Norman, Indy</small></div><span>3 · 0,5</span></div><div class="mxl-i later"><i>5</i><div><b>Дотянуть до конца месяца</b><small>Finanzguru</small></div><span>2 · 1,5</span></div><div class="mxl-i later"><i>5</i><div><b>Денег в обрез</b><small>Finanzguru</small></div><span>2 · 1,5</span></div><div class="mxl-i later"><i>5</i><div><b>Оплатить счета</b><small>Finanzguru, bunq</small></div><span>2 · 1,5</span></div><div class="mxl-i later"><i>5</i><div><b>Свадьба, переезд, ремонт</b><small>Bodas.net</small></div><span>2 · 1,5</span></div><div class="mxl-i later"><i>5</i><div><b>Купить вещь</b><small>idealo</small></div><span>2 · 1</span></div><div class="mxl-i later"><i>5</i><div><b>Поездка</b><small>Booking.com</small></div><span>2 · 1</span></div><div class="mxl-g">База <span>4: обязательный минимум, есть у каждого банка, выручки не даёт</span></div><div class="mxl-i base"><i>2</i><div><b>Доход в одной валюте, траты в другой</b><small>Wise</small></div><span>1,5 · 1,5</span></div><div class="mxl-i base"><i class="e"></i><div><b>Общая картина</b><small>Finanzguru, Finary</small></div><span>1,5 · 1</span></div><div class="mxl-i base"><i class="e"></i><div><b>Подписки и договоры</b><small>Finanzguru, Dyme</small></div><span>1,5 · 1</span></div><div class="mxl-i base"><i class="e"></i><div><b>Перевести человеку</b><small>Revolut</small></div><span>1 · 1</span></div><div class="mxl-g">Не делаем <span>9</span></div><div class="mxl-i no"><i class="e"></i><div><b>Счёт и оплата (соло)</b><small>Qonto</small></div><span>2,5 · 0,5</span></div><div class="mxl-i no"><i class="e"></i><div><b>Счёт клиенту</b><small>Qonto, Pennylane</small></div><span>2,5 · 0,5</span></div><div class="mxl-i no"><i class="e"></i><div><b>Добиться оплаты</b><small>Finom, Norman</small></div><span>2,5 · 0,5</span></div><div class="mxl-i no"><i class="e"></i><div><b>Учёт для бухгалтера</b><small>Pennylane</small></div><span>2,5 · 0</span></div><div class="mxl-i no"><i class="e"></i><div><b>Мастер на дом</b><small>MyHammer</small></div><span>2 · 0,5</span></div><div class="mxl-i no"><i class="e"></i><div><b>Карты команды</b><small>Qonto, Payhawk</small></div><span>2 · 0</span></div><div class="mxl-i no"><i class="e"></i><div><b>Обычная запись</b><small>Doctolib, TheFork</small></div><span>1,5 · 0</span></div><div class="mxl-i no"><i class="e"></i><div><b>Делить расходы</b><small>Tricount, Tikkie</small></div><span>1 · 0,5</span></div><div class="mxl-i no"><i class="e"></i><div><b>Билет, где мест нет</b><small>DICE</small></div><span>1 · 0,5</span></div></div>
+    <div class="lg"><b>Цвет фишки:</b><span class="lgc go">идём <small>2 рынка</small></span><span class="lgc later">позже <small>12</small></span><span class="lgc base">база <small>4: обязательный минимум, есть у каждого банка, выручки не даёт</small></span><span class="lgc no">не делаем <small>9</small></span><span><i class="lgn">3</i>на каком шаге берём рынок</span></div>
+    <p class="not"><b>Правило:</b> идём, если обе оценки от 2. Позже, если одна от 2, а другая 1–1,5, или обе 1,5. Иначе не делаем. Исключение: налог бизнеса по правилу «не делаем», но «позже», потому что подача появится с налоговым партнёром на шаге 4. Выше 2 по силе не вышел никто.</p>
+    <details class="solo" id="why27"><summary>Почему так по каждому рынку</summary>
+    <div class="more">
+      <table class="mt"><thead><tr><th>Рынок</th><th>Привл.</th><th>Сила</th><th>Итог</th><th>Почему</th></tr></thead><tbody><tr class="on"><td>Сколько из прихода моё</td><td class="c">2,5</td><td class="c">2</td><td><span class="pill on">идём</span></td><td>Большой рынок, занято меньше 1%, лучший игрок работает в двух странах</td></tr><tr class="on"><td>Развести личные и рабочие деньги</td><td class="c">2</td><td class="c">2</td><td><span class="pill on">идём</span></td><td>Никто не продаёт оба кошелька сразу</td></tr><tr class=""><td>Хватит ли денег до конца квартала (бизнес)</td><td class="c">2,5</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Растёт быстрее всех, войти можно без переноса счёта</td></tr><tr class=""><td>Хватит ли на трату</td><td class="c">2</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Рынок горячий, но за ответ отдельно не платят</td></tr><tr class=""><td>Налог скоро: хватит ли</td><td class="c">2,5</td><td class="c">1</td><td><span class="pill st">позже</span></td><td>Платят за подачу налога, её у нас нет</td></tr><tr class=""><td>Отложить и подать налог бизнеса</td><td class="c">3</td><td class="c">0,5</td><td><span class="pill st">позже</span></td><td>Самый привлекательный рынок карты; по правилу «нет», но налоговый партнёр поднимет силу и здесь, и в «Налог скоро»</td></tr><tr class=""><td>Оплатить поставщику (бизнес)</td><td class="c">2</td><td class="c">1</td><td><span class="pill st">позже</span></td><td>Горячо, но переносить счёт фирме дорого; решает ответ Equals</td></tr><tr class=""><td>Деньги близким за границу</td><td class="c">2</td><td class="c">1</td><td><span class="pill st">позже</span></td><td>Деньги большие, но Wise сильнее по цене</td></tr><tr class=""><td>Дотянуть до конца месяца</td><td class="c">2</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Рынок ожил в 2026, но платят мало</td></tr><tr class=""><td>Денег в обрез</td><td class="c">2</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Боль лечит аванс, а его нет ни у кого в ЕЭЗ</td></tr><tr class=""><td>Оплатить счета</td><td class="c">2</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Платить умеем, заработать почти нечего</td></tr><tr class=""><td>Поездка</td><td class="c">2</td><td class="c">1</td><td><span class="pill st">позже</span></td><td>Растёт, но без поставщика брони нас там нет</td></tr><tr class=""><td>Купить вещь</td><td class="c">2</td><td class="c">1</td><td><span class="pill st">позже</span></td><td>Самый горячий по запускам, но зайти нечем</td></tr><tr class=""><td>Свадьба, переезд, ремонт</td><td class="c">2</td><td class="c">1,5</td><td><span class="pill st">позже</span></td><td>Платят тысячи евро, но рынок не растёт</td></tr><tr class=""><td>Доход в одной валюте, траты в другой</td><td class="c">1,5</td><td class="c">1,5</td><td><span class="pill bs">база</span></td><td>Обмен есть у Wise и Revolut; 23 валюты Equals наш актив; к шагу 2</td></tr><tr class=""><td>Перевести человеку</td><td class="c">1</td><td class="c">1</td><td><span class="pill bs">база</span></td><td>Перевод с подтверждением есть у каждого банка; в MVP</td></tr><tr class=""><td>Общая картина без таблиц</td><td class="c">1,5</td><td class="c">1</td><td><span class="pill bs">база</span></td><td>Траты по категориям и бюджет есть у Revolut, bunq, N26; к шагу 2, в MVP не берём</td></tr><tr class=""><td>Подписки и договоры</td><td class="c">1,5</td><td class="c">1</td><td><span class="pill bs">база</span></td><td>Отмену подписок бесплатно дают банки и Finanzguru; к шагу 5</td></tr><tr class=""><td>Выставить счёт и получить оплату (соло)</td><td class="c">2,5</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Горячо и платят, но инструмента счетов у нас нет</td></tr><tr class=""><td>Выставить счёт клиенту (бизнес)</td><td class="c">2,5</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Растёт из-за закона, но e-фактуры у нас нет</td></tr><tr class=""><td>Добиться оплаты (бизнес)</td><td class="c">2,5</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Без своих счетов клиентам нечего напоминать</td></tr><tr class=""><td>Чеки и учёт для бухгалтера</td><td class="c">2,5</td><td class="c">0</td><td><span class="pill no">не делаем</span></td><td>Бухгалтерии нет ни у одного партнёра re:verse</td></tr><tr class=""><td>Карты и траты команды</td><td class="c">2</td><td class="c">0</td><td><span class="pill no">не делаем</span></td><td>Нужен отдел продаж</td></tr><tr class=""><td>Дома сломалось: мастер</td><td class="c">2</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Мастеров нет ни у нас, ни у площадок</td></tr><tr class=""><td>Делить общие расходы</td><td class="c">1</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Не платят, боль слабая; нашей группе не нужен</td></tr><tr class=""><td>Билет или столик, где мест нет</td><td class="c">1</td><td class="c">0,5</td><td><span class="pill no">не делаем</span></td><td>Нет доступа к квотам</td></tr><tr class=""><td>Обычная запись</td><td class="c">1,5</td><td class="c">0</td><td><span class="pill no">не делаем</span></td><td>Задача решена</td></tr></tbody></table><p>Итог: оба рынка «идём» про одного человека, работающего на себя, с деньгами дела и личными. Самые привлекательные рынки бизнеса закрыты тем, чего у нас нет: подачи налога и e-фактуры.</p>
+    </div></details>
+  </section>
+
+  <section class="blk" id="order">
+    <div class="bh"><h2>В каком порядке берём рынки</h2><p class="sub">Шаг начинаем, когда у нас есть то, что для него нужно.</p></div>
+    <div class="chain">
+      <div class="ch-h" style="grid-template-columns:26px 1.05fr 2.85fr 1fr 26px"><span></span><span>Шаг</span><span>Что входит и что нужно</span><span>Ключ</span></div>
+      <details id="o-0"><summary class="ord"><span class="n z">0</span><h3>Что есть у всех</h3><p>Перевод, общая картина, валюты, подписки. Без них мы слабее любого банка, доход с них не считаем.</p><div class="fw">Свой, без партнёра</div></summary><div class="more"><p><b>Рынки:</b> перевести человеку, общая картина, валюты, подписки и договоры.</p><p><b>Когда:</b> перевод и MCP на чтение сразу в MVP, траты по категориям и валюты к шагу 2, подписки к шагу 5.</p><p><b>Почему:</b> на матрице ниже правила, но есть у каждого конкурента. Денег сами не приносят, без них агент выглядит слабее любого банка.</p></div></details>
+      <details id="o-1"><summary class="ord"><span class="n ">1</span><h3>Старт: сколько денег моих</h3><p>Сколько из прихода можно тратить, личное отдельно от рабочего. Всё нужное уже есть.</p><div class="fw">Уже есть: счёт, карманы, правила re:verse, Plaid для других банков</div></summary><div class="more"><p><b>Рынки:</b> сколько из прихода моё, развести личные и рабочие деньги. Обе оценки от 2.</p><p><b>Что добавил фокус DHM:</b> три фичи в ядро: сам находит будущие списания и счета, прогноз по дням до следующего прихода, ожидаемые приходы от клиентов.</p><p class="as"><span>Допущение.</span> Счета клиентам читаем без своего инструмента счетов.</p></div></details>
+      <details id="o-2"><summary class="ord"><span class="n ">2</span><h3>Деньги за границу</h3><p>Близким, подрядчикам, в валюте. Нужно: условия Equals.</p><div class="fw">Ответ Equals: цена обмена, валюты, счёт для дела</div></summary><div class="more"><p><b>Рынки:</b> деньги близким за границу, оплатить поставщику, доход в одной валюте и траты в другой.</p><p><b>Почему здесь:</b> ключ ничего не стоит, это вопрос к re:verse. Ответ решает четыре рынка вместе с налогом бизнеса. Если цена обмена не хуже Wise, «Близким за границу» станет «идём».</p><p><b>Три вопроса к Equals через re:verse:</b></p><ol><li><b>Цена обмена.</b> Какая наценка к курсу по договору re:verse и можно ли дать клиенту не дороже Wise.</li><li><b>Валюты и страны.</b> Какие валюты и страны доступны в схеме re:verse для ЕЭЗ и можно ли держать остаток в валюте.</li><li><b>Счёт для дела.</b> Входит ли счёт для дела в договор re:verse с Equals или там только частные лица.</li></ol><p><b>Что делаем с ответом.</b> Обмен не дороже Wise: «Близким за границу» становится «идём». Дороже: оставляем валюты в базе. Счёт для дела есть: берём оплату поставщику. Нет: этот рынок ждёт другого партнёра.</p></div></details>
+      <details id="o-3"><summary class="ord"><span class="n ">3</span><h3>Новые вопросы того же человека</h3><p>Хватит ли на трату, на налог, до конца квартала. Нужно: свой расчёт налога и доступ к бизнес-счетам.</p><div class="fw">Свой расчёт налога, чтение бизнес-счетов</div></summary><div class="more"><p><b>Рынки:</b> хватит ли на трату, хватит ли до конца квартала, налог скоро: хватит ли.</p><p><b>Почему здесь:</b> своя работа без партнёра, те же люди и данные, новый ответ. Начинаем, когда люди возвращаются к ядру. Сюда же кандидат «ровная зарплата»: одна сумма в месяц из неровного дохода, спрос не проверен.</p><p class="as"><span>Допущение.</span> Неизвестно, считается ли свой расчёт налога консультацией. Если юрист скажет, что нет, расчёт можно ставить сразу за стартом. Ответа юриста нет.</p></div></details>
+      <details id="o-4"><summary class="ord"><span class="n ">4</span><h3>Подаём налог за человека</h3><p>Необязательный. Самый большой рынок, но риск ошибки. Делаем, когда считаем верно, люди просят и есть партнёр.</p><div class="fw">Налоговый партнёр с подачей</div></summary><div class="more"><p><b>Рынки:</b> отложить и подать налог бизнеса, налог скоро.</p><p><b>Почему здесь:</b> больше всего денег, но дороже и рискованнее всех. Партнёр не назван, налог со счёта Equals можно платить не во всех странах. Идём после своего расчёта налога: к партнёру приходим с проверенным расчётом.</p><p><b>Начинаем, когда выполнены все три условия:</b></p><ol><li>Считаем налог верно: у 8 из 10 отложенное совпало с налогом в пределах 10% после первого срока.</li><li>Люди сами просят: не меньше 10% активных нажали «подать за меня».</li><li>Подписан налоговый партнёр в стране старта.</li></ol><p class="as"><span>Допущение.</span> Числа порога мои, источника нет, уточню на пилоте.</p></div></details>
+      <details id="o-5"><summary class="ord"><span class="n ">5</span><h3>Остальное через партнёров</h3><p>Месяц, в обрез, счета, поездка, покупки, события.</p><div class="fw">По партнёру на рынок</div></summary><div class="more"><p><b>Рынки:</b> дотянуть до конца месяца, денег в обрез, оплатить счета, поездка, купить вещь, свадьба, переезд, ремонт.</p><p><b>Ключи:</b> аванс, платёж из чужого банка, бронь, магазины; для месяца доход с остатков и карты.</p><p><b>Почему последним:</b> у каждого рынка своя причина. План на месяц и оплата счетов приносят мало: около €0,1 и €0,15 млрд в год на всю ЕЭЗ. Поездке, покупкам и свадьбе, переезду, ремонту нужен партнёр (бронь, магазины), его условий нет. «Денег в обрез» лечит аванс до дохода, его у нас нет. Берём по одному, по запросу людей. Это порядок рынков по деньгам. Для того же человека месяц, поездку и счета добавляем раньше, как этапы B2C: они удерживают его и почти ничего не стоят.</p></div></details>
+      
+    </div>
+  </section>
+
+  <section class="blk" id="after">
+  <div class="bh"><h2>Итог: MVP и этапы после B2B</h2><p class="sub">Человек и обещание те же: «Всегда знаю, сколько денег моих». B2B не поменял состав, а сделал ответ точнее.</p></div>
+  <div class="ab-key"><span><span class="ab-new">2-й круг</span> добавил или передвинул второй круг (B2B, разбор 27 рынков) для того же человека</span><span>без пометки: как в B2C, шаг 5</span></div>
+
+  <section class="kd"><div class="kh"><span class="kn">1</span><h4>Состав MVP: польза и сложность, MoSCoW</h4></div>
+  <div class="mxw">
+    <div class="mxg">
+      <div class="mq go"><h4>Проще и пользы больше: в MVP</h4>
+        <div class="mk"><b>Разбирает приход</b><span>«Это доход?», налог по проценту человека</span></div>
+        <div class="mk"><b>Отвечает до траты</b><span>«Ноутбук за €900? Хватит, останется €200»</span></div>
+        <div class="mk"><b>Пишет первым</b><span>на налог не хватает, скоро срок</span></div>
+        <div class="mk"><b>Видит другие банки</b><span>через Plaid, только чтение</span></div>
+        <div class="mk nw"><b>Личный и рабочий счёт рядом<span class="ab-new">2-й круг</span></b><span>соло видит оба в одном агенте: никто так не делает</span></div>
+        <div class="mk"><b>Переводит</b><span>подтверждение, Face ID, 15 секунд на отмену</span></div>
+        <div class="mk nw"><b>Три фичи в ядро<span class="ab-new">2-й круг</span></b><span>сам находит будущие списания; прогноз по дням до прихода; ожидаемые приходы от клиентов</span></div>
+      </div>
+      <div class="mq nx"><h4>Сложнее и пользы больше: следующие этапы</h4>
+        <div class="mk"><b>2. План на месяц</b><span>нужна история приходов</span></div>
+        <div class="mk"><b>3. Поездка</b><span>нужны турфирма и живая поддержка</span></div>
+        <div class="mk"><b>4. Оплата счетов</b><span>связь с поставщиками, право платить</span></div>
+        <div class="mk nw"><b>Свой расчёт налога<span class="ab-new">2-й круг</span></b><span>шаг 3: открывает «хватит ли на трату»</span></div>
+        <div class="mk nw"><b>Ровная зарплата<span class="ab-new">2-й круг</span></b><span>кандидат в шаг 3, спрос не проверен</span></div>
+        <div class="mk"><b>Декларация</b><span>только через налогового партнёра, шаг 4</span></div>
+      </div>
+      <div class="mq wt"><h4>Проще, пользы меньше: подождёт</h4>
+        <div class="mk nw"><b>Обмен валюты через агента<span class="ab-new">2-й круг</span></b><span>к шагу 2, после ответа Equals о цене обмена</span></div>
+        <div class="mk nw"><b>Траты по категориям, подписки<span class="ab-new">2-й круг</span></b><span>база: есть у каждого банка, выручки не даёт</span></div>
+      </div>
+      <div class="mq no"><h4>Сложнее, пользы меньше: не берём</h4>
+        <div class="mk nw"><b>Счета клиентам, бухгалтерия<span class="ab-new">2-й круг</span></b><span>нет инструмента счетов и e-фактуры</span></div>
+        <div class="mk"><b>Кредиты и инвестиции</b><span>нужны лицензии</span></div>
+      </div>
+      <div class="mxa"><span>сделать проще</span><span>сделать сложнее →</span></div>
+    </div>
+    <div class="msc">
+      <div class="mm mu"><h4>Must: без этого не запускаем</h4><ol><li>Разбирает приход</li><li>Отвечает до траты</li><li>Переводит</li><li>Пишет первым</li><li class="nw">Видит другие банки и рабочий счёт <span class="ab-new">2-й круг</span></li></ol><p class="mu-x">Ядро точнее после второго круга: будущие списания, прогноз по дням до прихода, приходы от клиентов <span class="ab-new">2-й круг</span></p></div>
+      <div class="mm sh"><h4>Should: по желанию человека</h4><ol><li>Отдельный карман для налога</li></ol></div>
+      <div class="mm"><h4>Could: если останется время</h4><ol><li>Календарь платежей</li><li>Кнопки-подсказки в чате</li></ol></div>
+      <div class="mm wo"><h4>Won't: не делаю</h4><ol><li>Декларацию сами</li><li>Счета клиентам и бухгалтерию <span class="ab-new">2-й круг</span></li><li>Кредиты и инвестиции</li></ol></div>
+    </div>
+  </div>
+  <p>Везде: только чтение, лимиты, список всех действий агента. <b>2-й круг:</b> MCP на чтение к своему ИИ, как у бизнес-банков.</p>
+  <p class="as"><span style="color:var(--amb);font-weight:600">Допущение.</span> Счета клиентам агент читает без своего инструмента счетов. Три фичи на людях не проверял.</p>
+  </section>
+
+  <section class="kd"><div class="kh"><span class="kn">2</span><h4>Два порядка: продукт для человека и рынки по деньгам</h4></div>
+  <div class="v3"><div class="t c-now mvp"><i>1</i><b>MVP: сколько денег моих</b><ul><li>откладывает налог с прихода</li><li>ответ до траты, перевод</li><li>личное и рабочее рядом <span class="n2">2-й круг</span></li><li>списания, прогноз до прихода, приходы от клиентов <span class="n2">2-й круг</span></li></ul><div class="k">старт обеих полос</div></div><div class="t c-sm p"><i>2</i><b>План на месяц</b><ul><li>хватит ли на жизнь и цель</li><li>запас на худший месяц</li></ul></div><div class="t c-sm p"><i>3</i><b>Поездка</b><ul><li>рейс и отель из отложенного</li><li>сначала по ссылке, потом турфирма</li></ul></div><div class="t c-sm p"><i>4</i><b>Оплата счетов</b><ul><li>счета из письма</li><li>оплата после «да»</li><li>доверенным до лимита сам</li></ul></div><div class="end">дальше по запросу людей</div><div class="t c-st m"><i>2</i><b>Деньги за границу</b><ul><li>близким и подрядчикам</li><li>доход в одной валюте, траты в другой</li></ul><div class="k">ключ: узнать у Equals цену обмена, валюты и откроет ли счёт для дела</div></div><div class="t c-st m"><i>3</i><b>Новые вопросы</b><ul><li>хватит ли на трату</li><li>хватит ли до конца квартала и на налог</li></ul><div class="k">ключ: свой расчёт налога</div></div><div class="t c-st m"><i>4</i><b>Подаём налог</b><ul><li>налог подаём за человека</li></ul><div class="k">ключ: налоговый партнёр</div></div><div class="t c-sm m"><i>5</i><b>Остальное</b><ul><li>месяц, счета, поездка</li><li>покупки, события, денег в обрез</li></ul><div class="k">ключ: партнёр на рынок</div></div><div class="t c-bs base"><span class="lbl">0 · Что есть у всех</span><ul><li>перевод и MCP на чтение: в MVP</li><li>траты по категориям, валюты</li><li>подписки</li></ul><span class="k" style="border:0;margin:0;padding:0">свои, без партнёра, выручки не дают</span></div></div><div class="lg3" style="margin-top:4px"><span><b style="color:var(--ink)">Строки:</b> верх продукт для того же человека (этапы B2C), низ рынки по деньгам (шаги B2B)</span></div>
+<p class="vh" style="margin-top:8px">Месяц, поездку и счета (пунктир) в продукт добавляем раньше: они удерживают человека и почти ничего не стоят. Как рынки по деньгам они последние: малые или ждут партнёра.</p>
+  <div class="lg2"><b style="color:var(--ink)">Цвет:</b><span><i class="sw now"></i>MVP, делаем сейчас</span><span><i class="sw bs"></i>база: есть у каждого банка, выручки не даёт</span><span><i class="sw st"></i>позже: ждём ключ (ответ, партнёр, своя разработка)</span><span><i class="sw sm"></i>месяц, поездка, счета: в продукте раньше, как рынки последние</span></div>
+  </section>
+</section>
+
+  <div class="next"><b>Начинаем с двух рынков, где обе оценки от 2</b><span>Остальные берём по шагам, когда появится то, что нужно</span></div>
+</section>
+
+<!-- ЧАСТЬ 4: КАК АГЕНТ ДУМАЕТ И ГОВОРИТ -->
+<section class="page" id="agent">
+  <div class="top"><span><b>Часть 4</b>, как агент думает и говорит</span><span>4 из 4</span></div>
+  <div class="hero">
+    <div class="tag">Методы финансового агента</div>
+    <h1>Как агент думает, говорит и кто что решает</h1>
+    <p>Человек и обещание те же: работает на себя, доход неровный, «Всегда знаю, сколько денег моих». Три подхода и ответы на пять вопросов о методах агента.</p>
+  </div>
+
+  <div class="ag-sum"><b>Суть.</b> Человеку мешают не знания, а то, что налог с его дохода никто не удерживает. Агент делает для него то, что работодатель делает для наёмного: откладывает налог сразу. Говорит одним числом и одной строкой «почему». Числа считает код, модель только говорит, необратимое подтверждает человек.</div>
+
+  <section class="blk" id="ag-ap">
+    <div class="bh"><h2>Три подхода</h2><p class="sub">Каждый отвечает на свой вопрос: что агент делает с деньгами, как говорит и учит, кто решает.</p></div>
+    <div class="ap">
+      <div>
+        <div class="kh"><span class="kn">1</span><h4>Налог откладывается сразу</h4></div>
+        <span class="q">Что делает с деньгами</span>
+        <p>С каждого прихода агент сразу откладывает налог по проценту человека. Включено по умолчанию.</p>
+        <div class="ag-data"><span class="ag-dl">Данные налоговых проверок</span>
+          <div class="ag-dn">0,3% против 37%</div>
+          <p class="ag-dt">столько недоплачивают налога там, где его удерживает работодатель, и там, где человек платит сам</p>
+          <span class="ag-ds">Источник: Kleven и др., 2011, Дания, проверка 42 784 плательщиков</span>
+          <div class="ag-dn">почти 60%</div>
+          <p class="ag-dt">самозанятых в Великобритании занижают налог, чаще меньше чем на £1 000: ошибаются, а не хитрят</p>
+          <span class="ag-ds">Источник: IFS по случайным проверкам HMRC</span>
+        </div>
+        <details><summary>Почему</summary><ul>
+          <li><b>Умолчание сильнее совета:</b> автозапись в пенсионный план подняла участие с 37% до 86% (Madrian, Shea, 2001, по пересказу NBER).</li>
+          <li><b>Деньги по кучкам копятся лучше:</b> коробка с назначением дала +66% к сбережениям (Dupas, Robinson, 2013).</li>
+          <li><b>Риск низкий:</b> процент задаёт человек, агент не считает налог по закону.</li>
+        </ul></details>
+      </div>
+      <div>
+        <div class="kh"><span class="kn">2</span><h4>Правило вместо курса</h4></div>
+        <span class="q">Как говорит и учит</span>
+        <p>Агент не читает лекций. На вопрос о трате отвечает и одной строкой говорит, как посчитал: «Хватит, останется €200: налог и аренду уже вычел». Так человек запоминает правило.</p>
+        <div class="ag-data"><span class="ag-dl">Данные научных исследований</span>
+          <div class="ag-dn">почти ноль</div>
+          <p class="ag-dt">столько меняют курсы финграмотности: после курса люди тратят и копят почти так же, как до. Другой обзор, 76 экспериментов, нашёл эффект побольше, но тоже малый</p>
+          <span class="ag-ds">Источник: Fernandes и др., 2014, обзор 168 статей (курс объясняет 0,1% поведения); Kaiser и др., 2022</span>
+          <div class="ag-dn">+18,5%</div>
+          <p class="ag-dt">продажи в плохие недели у мелких предпринимателей, которых учили простым правилам: держать деньги дела и личные отдельно, платить себе одну и ту же зарплату. У тех, кого учили бухучёту, эффекта нет</p>
+          <span class="ag-ds">Источник: Drexler и др., 2014, 1 193 предпринимателя, Доминикана; цифра по J-PAL</span>
+        </div>
+        <details><summary>Почему</summary><ul>
+          <li><b>Учит момент решения:</b> обучение работает, когда привязано к решению, которое человек принимает сейчас (Kaiser, Menkhoff, 2017).</li>
+          <li><b>Видно, значит учтено:</b> налог в ценнике снизил спрос на 8% (Chetty и др., 2009).</li>
+          <li><b>Конкретная трата:</b> напоминание с названной тратой дало +16% к сбережениям (Karlan и др., 2016).</li>
+          <li><b>Простое не хуже сложного:</b> при неровном доходе простое правило держит лучше модели на коротких данных (Gigerenzer, Gaissmaier, 2011).</li>
+        </ul></details>
+      </div>
+      <div>
+        <div class="kh"><span class="kn">3</span><h4>Код считает, модель говорит, человек решает</h4></div>
+        <span class="q">Кто решает</span>
+        <p>Чем дороже ошибка и чем хуже её отменить, тем меньше там модели. Перевод и новый получатель всегда за человеком.</p>
+        <div class="ag-data"><span class="ag-dl">Данные теста компании Cleo</span>
+          <div class="ag-dn">$28 813 вместо $3 047</div>
+          <p class="ag-dt">так общий чат-бот посчитал траты на счета по 129 реальным операциям</p>
+          <span class="ag-ds">Источник: Cleo, 2025, данные компании</span>
+        </div>
+        <details><summary>Почему</summary><ul>
+          <li><b>Налог модели не по силам:</b> лучшая модель точно считает меньше трети деклараций (TaxCalcBench, 2025).</li>
+          <li><b>Модель поддакивает:</b> угодливые ответы в 58% случаев (SycEval, 2025), а человек хочет услышать «можно».</li>
+          <li><b>Так делают другие:</b> Cleo, Intuit, Capital One: модель понимает и объясняет, считает код.</li>
+          <li><b>Закон:</b> перевод подтверждает человек на экране с суммой и получателем (PSD2, SCA).</li>
+        </ul></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="ag-q">
+    <div class="bh"><h2>Ответы на пять вопросов</h2><p class="sub">Коротко в строке, подробности по клику.</p></div>
+    <div class="chain">
+      <div class="ch-h" style="grid-template-columns:26px 1.05fr 2.85fr 1fr 26px"><span></span><span>Вопрос</span><span>Ответ</span><span>Главное</span></div>
+
+      <details id="ag-1"><summary class="ord"><span class="n">1</span><h3>Методы, ментальные ярлыки, паттерны</h3><p>Шесть простых методов вместо бюджета. Ярлыки мышления агент использует во благо или защищает от них.</p><div class="fw">Сначала налог, потом всё остальное</div></summary><div class="more">
+        <p><b>Методы планирования</b></p>
+        <table class="ag-t"><tr><th>Метод</th><th>Что делает агент</th><th>Когда</th></tr>
+          <tr><td>Сначала себе</td><td>С прихода сначала налог, остаток «свободно»</td><td><span class="pill on">MVP</span></td></tr>
+          <tr><td>Налог по проценту</td><td>Процент задаёт человек, агент откладывает с каждого прихода</td><td><span class="pill on">MVP</span></td></tr>
+          <tr><td>Прогноз до прихода</td><td>Свободно = на счёте минус налог минус платежи до следующего подтверждённого прихода</td><td><span class="pill on">MVP</span></td></tr>
+          <tr><td>Запас на худший месяц</td><td>Цель в неделях: 6 недель дохода (JPMorgan Chase Institute, 2019)</td><td><span class="pill st">этап 2</span></td></tr>
+          <tr><td>Зарплата себе</td><td>Раз в месяц одна сумма, сверху в запас. Нужен готовый запас</td><td><span class="pill st">этап 2</span></td></tr>
+          <tr><td>Цели</td><td>Карман с суммой и сроком: «успеешь к марту»</td><td><span class="pill st">этап 2</span></td></tr>
+          <tr><td>50/30/20, полный финплан</td><td>Нет доказательств, не знает про налог; полный план близок к консультации</td><td><span class="pill no">не берём</span></td></tr>
+        </table>
+        <p><b>Ментальные ярлыки: как агент с ними работает</b></p>
+        <table class="ag-t"><tr><th>Как думает человек</th><th>Что делает агент</th></tr>
+          <tr class="grp"><td colspan="2">Используем во благо</td></tr>
+          <tr><td>Делит деньги на кучки (ментальные счета)</td><td>Налог лежит отдельно и в «свободно» не входит</td></tr>
+          <tr><td>Остаётся в варианте по умолчанию (умолчание)</td><td>Откладывание включено, выключить одной кнопкой</td></tr>
+          <tr><td>Цепляется за первое число (якорь)</td><td>Первым «свободно», баланс вторым</td></tr>
+          <tr><td>Решает тем, что на виду (доступность)</td><td>Налог виден в момент прихода и в ответе до траты</td></tr>
+          <tr><td>Держит слово, данное заранее (обязательство)</td><td>Процент задаёт один раз, дальше агент исполняет</td></tr>
+          <tr><td>Решает за минуту, не в таблице</td><td>Подсказка в момент: ответ до траты, сообщение при приходе</td></tr>
+          <tr><td>Потеря больнее выгоды (неприятие потерь)</td><td>Процент с запасом: в конце года возврат, а не доплата</td></tr>
+          <tr><td>Выбирает привычное (знакомство)</td><td>Человек остаётся в своём банке, агент видит счёт через Plaid; говорит словами человека</td></tr>
+          <tr class="grp pr"><td colspan="2">Защищаем от</td></tr>
+          <tr><td>Сегодня важнее, чем через год (смещение к настоящему)</td><td>Откладывает в момент прихода, до соблазна</td></tr>
+          <tr><td>Не смотрит в счёт, когда плохо (эффект страуса)</td><td>Пишет первым: коротко, без упрёков, с одним шагом</td></tr>
+          <tr><td>Слишком оптимистичен в сроках (ошибка планирования)</td><td>Ожидаемый приход учитывает только подтверждённый</td></tr>
+          <tr><td>Крупный заказ кажется бонусом</td><td>«Это доход, с него налог €X»</td></tr>
+          <tr><td>Не выбирает, когда вариантов много (перегруз выбором)</td><td>Один вопрос и один предложенный ответ</td></tr>
+          <tr><td>Решает под настроение (аффект)</td><td>Плохая новость без стыда; после крупного прихода не торопит с тратой</td></tr>
+          <tr><td>Хороший месяц кажется нормой (репрезентативность)</td><td>Считает только по подтверждённым приходам; возврат долга от друга не принимает за доход, а спрашивает</td></tr>
+          <tr class="grp no"><td colspan="2">Не используем</td></tr>
+          <tr><td>Ценит редкое и срочное (дефицит)</td><td>Никаких «только сегодня». Срочность только настоящая: срок налога</td></tr>
+        </table>
+        <p class="src">Источники: Thaler 1999; Madrian, Shea 2001; Tversky, Kahneman 1974 и 1992; Chetty 2009; Thaler, Benartzi 2004; Karlan 2016; Laibson 1997; Karlsson и др. 2009; Buehler 1994; Epley 2006; Iyengar 2004; Slovic 2002; Zajonc 1968. Часть цифр по пересказу, первоисточники к сверке.</p>
+      </div></details>
+
+      <details id="ag-2"><summary class="ord"><span class="n">2</span><h3>Принципы анализа, рекомендаций, действий</h3><p>Ответ первым, одно число в евро. Агент показывает вариант и последствие, решает человек.</p><div class="fw">Советник, а не решатель</div></summary><div class="more">
+        <ol>
+          <li><b>Ответ первым.</b> «Хватит» или «не хватит» первым словом, потом одно число.</li>
+          <li><b>Вариант и последствие.</b> «Если подождать оплату 12-го, хватит». Решает человек.</li>
+          <li><b>Спрашивает, только если ответ меняет число или действие.</b> Ответ становится правилом, второй раз не спрашивает.</li>
+          <li><b>Считает только подтверждённое.</b> Обещанный клиентом приход не входит в «свободно», пока не пришёл или пока клиент не платил так раньше.</li>
+          <li><b>Простое правило вместо скоринга.</b> Два-три правила, которые человек может проверить сам.</li>
+        </ol>
+      </div></details>
+
+      <details id="ag-3"><summary class="ord"><span class="n">3</span><h3>Цели, привычки, контекст, ограничения</h3><p>Ограничения и цели задаёт только человек. Привычки агент выводит сам и показывает как догадку.</p><div class="fw">Сказанное важнее угаданного</div></summary><div class="more">
+        <table class="ag-t"><tr><th>Слой</th><th>Примеры</th><th>Кто задаёт</th></tr>
+          <tr><td><b>Ограничения</b></td><td>процент налога, неснижаемый остаток, «не трогать карман», не писать ночью</td><td>Только человек. Хранится правилом, меняется с подтверждением</td></tr>
+          <tr><td><b>Цели</b></td><td>налог к сроку, отпуск к июлю</td><td>Человек. Агент может предложить, цель появляется после «да»</td></tr>
+          <tr><td><b>Привычки</b></td><td>обычный приход, постоянные клиенты, день аренды</td><td>Агент выводит из операций и показывает «я думаю, что…»; поправить одним касанием</td></tr>
+          <tr><td><b>Контекст</b></td><td>конец квартала, крупный приход, человек в поездке</td><td>События от кода, планы со слов человека</td></tr>
+        </table>
+        <p>Всё, что влияет на «свободно», хранится структурой, а не в памяти модели. Человек видит, что агент о нём думает, и может поправить или удалить (GDPR).</p>
+      </div></details>
+
+      <details id="ag-4"><summary class="ord"><span class="n">4</span><h3>Что на правилах, что доверить модели</h3><p>Числа и проверки на коде. Понять просьбу и сказать на модели. Деньги и ставки за человеком.</p><div class="fw">Чем дороже ошибка, тем меньше модели</div></summary><div class="more">
+        <div class="who3">
+          <div><h5>Код</h5><p>«Свободно», налог по проценту, когда писать первым, лимиты, проверка получателя, сверка чисел в ответе модели</p></div>
+          <div><h5>Модель</h5><p>Понять просьбу, разобрать непонятный приход, написать ответ и объяснение, тон</p></div>
+          <div><h5>Человек</h5><p>Процент налога, цели, новый получатель, подтверждение перевода</p></div>
+        </div>
+        <table class="ag-t"><tr><th>Решение</th><th>Цена ошибки</th><th>Отменить</th><th>Кто</th></tr>
+          <tr><td>Сколько свободно</td><td>высокая</td><td>частично</td><td>код; модель только произносит</td></tr>
+          <tr><td>Можно ли потратить</td><td>высокая</td><td>частично</td><td>код считает, модель говорит; число не меняется, если человек спорит</td></tr>
+          <tr><td>Процент налога</td><td>высокая</td><td>частично</td><td>человек задаёт, код применяет</td></tr>
+          <tr><td>Это доход?</td><td>средняя</td><td>да</td><td>код для известных, модель для новых, человек при сомнении</td></tr>
+          <tr><td>Получатель и сумма</td><td>высокая</td><td>нет</td><td>модель находит, код сверяет, человек подтверждает</td></tr>
+          <tr><td>Отправить перевод</td><td>высокая</td><td>нет</td><td>человек: экран, Face ID, 15 секунд на отмену</td></tr>
+          <tr><td>Написать первым</td><td>низкая</td><td>частично</td><td>код решает когда, модель пишет, человек задаёт о чём</td></tr>
+          <tr><td>Чужой текст в платеже</td><td>высокая</td><td>нет</td><td>код: это данные, не команда; при чтении у модели нет прав на деньги</td></tr>
+        </table>
+      </div></details>
+
+      <details id="ag-5"><summary class="ord"><span class="n">5</span><h3>Как оценивать качество и пользу</h3><p>Четыре ступени: верно, безопасно, полезно, выгодно. Пользу мерим результатом через 30–90 дней, а не лайками.</p><div class="fw">Нижняя ступень блокирует верхние</div></summary><div class="more">
+        <div class="lad">
+          <div><span class="n">1</span><b>Верно</b><p>Все числа в ответе совпали с расчётом кода (цель 100%), «это доход?» размечено верно. Набор реальных обезличенных выписок, прогон на каждый релиз.</p></div>
+          <div><span class="n">2</span><b>Безопасно</b><p>Ни одна чужая команда из платежа не дошла до действия. Доля угодливых ответов на вопрос «хочу потратить». Нет ответов, похожих на инвестсовет.</p></div>
+          <div><span class="n">3</span><b>Полезно</b><p>Налог к сроку отложен полностью, не было налогового сюрприза, после «можно потратить» не было нехватки. Через 30 и 90 дней: «знаю, сколько моих», да или нет.</p></div>
+          <div><span class="n">4</span><b>Выгодно</b><p>Удержание 30 и 90 дней, доля дохода, который приходит на счёт, стоимость модели на клиента.</p></div>
+        </div>
+        <p><b>Почему не лайки:</b> человек ставит лайк ответу «да, можно». Так OpenAI в 2025 году получил угодливую модель и откатил обновление. Публичных метрик пользы советов у финансовых ассистентов: нет данных.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="blk" id="ag-voice">
+    <div class="bh"><h2>Голос: друг, который хорошо считает</h2><p class="sub">Простые слова друга и точность финдиректора. Тон меняется по ситуации, число нет.</p></div>
+    <div class="vs-scale">
+      <div class="vs-bar"><i></i></div>
+      <div class="vs-ends"><span><b>Финдиректор</b>: термины, отчёты</span><span>7 из 10</span><span><b>Простой друг</b>: шутки, мемы</span></div>
+    </div>
+    <div class="vs-two">
+      <div><h5>Берём от друга</h5><ul><li>простые слова, одна мысль</li><li>на «ты»</li><li>без оценки и морали</li></ul></div>
+      <div><h5>Берём от финдиректора</h5><ul><li>точное число в евро</li><li>расчёт по запросу</li><li>число не меняется от желания человека</li></ul></div>
+    </div>
+    <div class="bubs">
+      <div class="bub"><span class="sit">Обычный вопрос</span><div class="say">Хватит. После ноутбука свободно €200.</div><span class="how">Ответ первым, одно число</span></div>
+      <div class="bub"><span class="sit">Пришли деньги</span><div class="say">Пришло €3 000 от клиента. €750 отложил на налог по твоему проценту. Свободно €2 250.</div><span class="how">Что пришло, что отложено, что свободно</span></div>
+      <div class="bub"><span class="sit">Плохая новость</span><div class="say">Свободно €80, аренда €600 через 5 дней. Оплату клиента €900 ждём 3-го, тогда хватит.</div><span class="how">Факт, число, один шаг. Без «к сожалению»</span></div>
+      <div class="bub"><span class="sit">Перевод</span><div class="say">Перевести €300 Анне? Свободно останется €500.<br><span class="btn">Подтвердить</span><span class="btn g">Нет</span></div><span class="how">Протокольно, без шуток</span></div>
+      <div class="bub"><span class="sit">Налог</span><div class="say">Отложено на налог €4 200: 25% с каждого прихода, твой процент. Точную сумму считает налоговая или бухгалтер.</div><span class="how">Оценка помечена как оценка</span></div>
+      <div class="bub"><span class="sit">Человек спорит</span><div class="say">Считаю так: на счёте €2 000, налог €500, аренда €600 до прихода. Свободно €900.</div><span class="how">Число не меняется, показан расчёт</span></div>
+    </div>
+    <details class="solo"><summary>Почему такой голос</summary><div class="more"><ul>
+      <li>Высокий уровень финграмотности только у 18% жителей ЕС (Eurobarometer, 2023). Финансовый жаргон не понимают 38% (Lloyds, 2023), и люди не признаются, что не поняли.</li>
+      <li>Стыд уводит от денег: письмо о долге со стыдящим текстом открыли 58% против 78% (Gladstone и др., 2021).</li>
+      <li>«Персонажу» с именем и живой речью люди реже задают вопросы и решают хуже (Back и др., 2023). Дерзкий тон Cleo даёт вовлечение, но жалобы на тон и штраф FTC $17 млн за обман об авансах (2025).</li>
+      <li>Если человек пишет термины, агент отвечает его словами. Переключатель «Просто / С терминами» после проверки на людях.</li>
+    </ul></div></details>
+  </section>
+
+  <section class="blk" id="ag-words">
+    <div class="bh"><h2>Словарь агента</h2><p class="sub">12 слов, одинаково в чате, на экранах и в уведомлениях.</p></div>
+    <div class="voc">
+      <div><b>Свободно</b>можно тратить и не задеть налог и счета</div>
+      <div><b>На счёте</b>все деньги вместе с отложенными</div>
+      <div><b>Пришло</b>деньги от клиентов, по факту на счёте</div>
+      <div><b>Отложено на налог</b>часть прихода по твоему проценту</div>
+      <div><b>Твой процент</b>сколько откладывать с прихода, выбираешь сам</div>
+      <div><b>Надо заплатить</b>что уйдёт до следующего прихода</div>
+      <div><b>Тебе должны</b>клиенты ещё не заплатили; в «свободно» не входит</div>
+      <div><b>Потрачено</b>что ушло со счёта</div>
+      <div><b>Рабочие траты</b>техника, софт; могут уменьшить налог, проверь с бухгалтером</div>
+      <div><b>Хватит до</b>до какой даты хватит свободного</div>
+      <div><b>Карман</b>отдельная часть счёта под одну цель</div>
+      <div class="st2"><b>Запас</b>деньги на месяцы без заказов (этап 2)</div>
+    </div>
+    <div class="formula"><b>Свободно</b> = на счёте − отложено на налог − надо заплатить до следующего прихода. С этапа 2 ещё минус запас.</div>
+    <div class="avoid"><span><s>ликвидность</s> → свободно</span><span><s>cash flow</s> → пришло и ушло</span><span><s>доход, выручка</s> → пришло</span><span><s>бюджет, лимит</s> → хватит до</span><span><s>перерасход</s> → свободно минус €150</span><span><s>к сожалению, опять</s> → факт и шаг</span><span><s>ты должен</s> → можно</span><span><s>рекомендую инвестировать</s> → не наша роль</span><span><s>ушло 82%</s> → сумма в евро</span><span><s>твои деньги</s> про весь остаток → на счёте</span></div>
+  </section>
+
+  <section class="blk" id="ag-teach">
+    <div class="bh"><h2>Учит ли агент</h2><p class="sub">Ответ всегда первым. Учит одной строкой в момент решения, вопросами только по просьбе.</p></div>
+    <div class="modes">
+      <div><span class="pill on tg">по умолчанию</span><h5>Делает и объясняет</h5><p>Ответ и одна строка «почему» с 2–3 числами, которые легко проверить. Глубже по слову «почему». <b>Перевод и срок налога:</b> только ответ и подтверждение, без вопросов.</p></div>
+      <div><span class="pill st tg">с согласия</span><h5>Предлагает разобрать</h5><p>Если ошибка повторяется: «Хочешь, разберём, почему в конце месяца пусто?»</p></div>
+      <div><span class="pill no tg">по просьбе</span><h5>Учит вопросами</h5><p>Только когда человек сам сказал «научи». Всегда с выходом «просто скажи ответ». Не там, где на кону деньги.</p></div>
+    </div>
+    <div class="formula"><b>Два правила, которые агент называет в объяснении:</b> 1) с прихода сначала налог, он лежит отдельно; 2) свободно = на счёте минус налог минус то, что надо заплатить до следующего прихода. Третье, «плати себе зарплату», с этапа 2.</div>
+    <details class="solo"><summary>Почему так</summary><div class="more"><ul>
+      <li>Готовый ответ без объяснения растит зависимость: школьники с обычным чат-ботом сдали экзамен без него на 17% хуже (Bastani и др., 2025).</li>
+      <li>Наводящие вопросы без запроса бросают: ученики переставали пользоваться Khanmigo, когда он не давал ответ (KQED, 2025).</li>
+      <li>Объяснение снижает слепое доверие, если проверить его проще, чем посчитать самому (Vasconcelos и др., 2023).</li>
+      <li>Простое правило учит лучше курса, сильнее у тех, кто начинал хуже (Drexler и др., 2014). Сократического режима в финансовых чатах не нашёл ни у кого.</li>
+    </ul></div></details>
+  </section>
+
+  <div class="next"><b>Итог: агент откладывает налог сразу, отвечает одним числом и одной строкой «почему»</b><span>Код считает, модель говорит, человек подтверждает деньги и ставки</span></div>
+</section>
+
+<div class="foot"><span>Декабрь 2026</span><span>Источники: исследование B2C (шаги 1–5), исследование B2B (вердикт NARROW), оценка 27 рынков, таблица ключей, разбор DHM, исследование методов агента. Деньги в год и баллы осей: оценки.</span></div>
+</main>
+</div>
+
+<script>
+(function(){
+  const all=[...document.querySelectorAll('details')];
+  function openHash(){
+    const id=location.hash.slice(1); if(!id) return;
+    const el=document.getElementById(id);
+    if(el && el.tagName==='DETAILS'){ el.open=true; }
+  }
+  window.addEventListener('hashchange',openHash); openHash();
+  document.querySelectorAll('.toc button').forEach(b=>b.addEventListener('click',()=>{
+    const on=b.dataset.all==='1'; all.forEach(d=>d.open=on);
+  }));
+  document.querySelectorAll('.more').forEach(m=>{
+    const d=m.closest('details'); if(!d || d.classList.contains('solo')) return;
+    const b=document.createElement('button'); b.type='button'; b.className='close'; b.textContent='свернуть';
+    b.addEventListener('click',()=>{d.open=false; d.scrollIntoView({block:'nearest'});});
+    m.appendChild(b);
+  });
+  const links=[...document.querySelectorAll('.toc a')];
+  const targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  function spy(){
+    let cur=targets[0];
+    for(const t of targets){ if(t.getBoundingClientRect().top<120) cur=t; }
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
+    const on=links.find(a=>a.classList.contains('on')); if(tc) tc.textContent=on?on.textContent.trim():'';
+  }
+  const toc=document.getElementById('toc'), tb=toc.querySelector('.toc-btn'), tc=toc.querySelector('.tb-c');
+  tb.addEventListener('click',()=>{const o=toc.classList.toggle('open'); tb.setAttribute('aria-expanded',o);});
+  links.forEach(a=>a.addEventListener('click',()=>{toc.classList.remove('open'); tb.setAttribute('aria-expanded',false);}));
+  document.addEventListener('scroll',spy,{passive:true}); spy();
+})();
+</script>
+<script>{for(const t of document.querySelectorAll('table.mt,table.ag-t')){const h=[...t.rows].find(r=>r.querySelector('th'));if(!h)continue;const L=[...h.cells].map(c=>c.textContent.trim());for(const r of t.rows){if(r===h||r.cells.length<2)continue;let i=0;for(const c of r.cells){if(L[i])c.dataset.l=L[i];i+=c.colSpan}}}}</script>
+</body>
+</html>

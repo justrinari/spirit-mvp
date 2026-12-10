@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рынок Spirit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: сдержанный отчёт для работодателя, вывод первым, цифры с источником
+   IDEA: архитектурный план участка: весь рынок как участок, наш кусок как точный обмер
+   PICTURE: вложенные квадраты TAM, SAM, SOM в истинном масштабе площади
+   COLOUR and TYPE: белый, чёрный, бетон #d8d8d4, жёлтый только на SOM; Hanken Grotesk
+   LAYOUT: заголовок скромно, слева цифры, справа чертёж; дальше полосы со столбцами и таблицами */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ecece8);--mut:light-dark(#5c5c58,#a9a9a2);--con:light-dark(#d8d8d4,#3a3a37);--pl:light-dark(#f1f1ee,#232321);--y:#ffe600;--neg:light-dark(#a3341c,#f39a82);--pos:light-dark(#1f6b3a,#86d3a2);--ln:light-dark(#d8d8d4,#3a3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.w{max-width:1180px;margin:auto}.pl{background:var(--pl)}
+h1{font-weight:500;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 16px;text-wrap:balance;max-width:22ch}
+h2{font-weight:500;font-size:clamp(24px,2.8vw,32px);line-height:1.12;margin:0 0 10px;text-wrap:balance;max-width:30ch}
+h3{font-size:17px;margin:22px 0 6px}p,li{max-width:68ch}p{margin:0 0 12px}.mut{color:var(--mut)}small{font-size:14px}a{color:inherit}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px;margin:0 0 26px}.nav a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--con)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
+.figs{display:grid;gap:0;border-top:2px solid var(--ink)}.figs div{display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.figs b{font-size:clamp(22px,2.6vw,30px);font-weight:500;white-space:nowrap;line-height:1.1}.figs span{font-size:15px}.figs .k{font-weight:700;letter-spacing:0}
+.sq{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:end}.sq svg{position:absolute;inset:0;width:100%;height:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;border-top:1px solid var(--ln);text-align:left;vertical-align:top}thead th{border-top:2px solid var(--ink);font-weight:500;color:var(--mut)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}.scroll table{min-width:720px}.scroll #grid{min-width:0}
+.neg{color:var(--neg)}.pos{color:var(--pos)}td.hl{background:var(--y);color:#141414}
+.bars{display:grid;gap:10px;margin:16px 0}.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.bar i{display:block;height:22px;background:var(--ink);border-radius:0 4px 4px 0;min-width:2px}.bar.y i{background:var(--y);outline:1px solid var(--ink)}.bar b{text-align:right;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.bar small{display:block;color:var(--mut)}
+.rng{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9em;gap:12px;align-items:center;margin:10px 0}.rng .t{position:relative;height:22px;background:var(--pl);border-left:1px solid var(--ln)}.rng .t i{position:absolute;top:5px;height:12px;background:var(--con)}.rng .t u{position:absolute;top:0;width:3px;height:22px;background:var(--ink)}
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border-top:2px solid var(--ink)}.th div{padding:14px 16px 14px 0;border-bottom:1px solid var(--ln)}.th b{display:block;font-size:22px;font-weight:500}
+.seg{display:flex;gap:0;margin:8px 0 4px;flex-wrap:wrap}.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-right:-1px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .12s}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.sq{justify-self:stretch;max-width:420px;margin:auto}.bar,.rng{grid-template-columns:minmax(0,1fr) 6.5em}.bar>div:first-child,.rng>div:first-child{grid-column:1/3}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<section class="band"><div class="w">
+<nav class="nav" aria-label="Разделы"><a href="#funnel">Воронка</a><a href="#scen">Сценарии и пороги</a><a href="#cohorts">Четыре когорты</a><a href="#country">Страна</a><a href="#nomads">Номады и крипто</a><a href="#trust">Источники</a></nav>
+<div class="hero">
+<div>
+<h1>16,7 млн человек работают на себя. За три года реально берём 14 тыс.</h1>
+<p>Считали снизу вверх: люди × готовы сменить способ × платят × подписка. Рынок большой, ограничивает не он, а цена привлечения. Решение держится на двух числах, которые проверяем первыми: сколько людей платит и сколько стоит привести одного.</p>
+<div class="figs" id="funnel">
+<div><b>€701 млн</b><span><span class="k">TAM.</span> Все, кто работает на себя без сотрудников в ЕЭЗ: 16,7 млн × 47% платят × €89 в год.</span></div>
+<div><b>€95 млн</b><span><span class="k">SAM.</span> Готовы сменить способ: 13,5%, это 2,3 млн человек.</span></div>
+<div><b>€0,6 млн</b><span><span class="k">SOM, в год через 3 года.</span> 24,6 тыс. новых, 14 тыс. активных, 6,6 тыс. платят. Это 0,7% готовых.</span></div>
+</div>
+<p class="mut" style="margin-top:12px"><small>Подписка €9 в месяц, €89 в год без НДС 21%. Комиссии с карты и обмена не входят.</small></p>
+</div>
+<div class="sq" role="img" aria-label="Три вложенных квадрата в масштабе площади: SAM 13,5% от TAM, SOM 0,09% от TAM"><svg id="sq"></svg></div>
+</div>
+</div></section>
+
+<section class="band pl" id="scen"><div class="w">
+<h2>Когда решение меняется</h2>
+<p>Итог за первые три года при 770 новых людях в месяц, 40% из них приходят сами. Без зарплат и офиса: это сценарии, а не прогноз и не срок окупаемости. Жёлтым средний случай.</p>
+<div class="seg" role="group" aria-label="Цена в месяц" id="pr"><button data-p="9" aria-pressed="true">€9</button><button data-p="12" aria-pressed="false">€12</button><button data-p="20" aria-pressed="false">€20</button></div>
+<div class="scroll"><table id="grid"></table></div>
+<p class="mut"><small>Строки: сколько активных платят. Столбцы: цена привлечения за одного человека из рекламы. Числа: деньги за три года, € тыс.</small></p>
+<h3>Пороги</h3>
+<div class="th" id="thr"></div>
+<h3>Что сильнее всего портит средний случай (€9)</h3>
+<div id="torn"></div>
+</div></section>
+
+<section class="band" id="cohorts"><div class="w">
+<h2>Четыре когорты: «работаю на себя» крупнее остальных вместе</h2>
+<p>Выручка в год, если придут все, кто готов сменить способ. Полоса от плохого случая до хорошего, черта средний. Складывать когорты нельзя: один человек может быть во всех четырёх.</p>
+<div id="coh"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Когорта</th><th class="n">Людей, млн</th><th class="n">Готовы сменить</th><th class="n">Платят</th><th class="n">Доход с платящего в год</th><th class="n">Средний, € млн</th></tr></thead><tbody id="ct"></tbody></table></div>
+<p><b>Вывод ломается</b>, если при €9 платят меньше 8 из 100 (мы берём 47) или если при 47 платящих цена ниже €1,6 в месяц. Худший случай первой когорты (€8 млн) меньше среднего случая поездки и счетов, поэтому цену проверяем до разработки.</p>
+</div></section>
+
+<section class="band pl" id="country"><div class="w">
+<h2>Страна: пока не выбрана, не хватает данных</h2>
+<p>Сильнее всего выглядит вариант «продукт на всю ЕЭЗ, реклама и партнёр сначала в одной стране». Выбираем после ответов команды и первых тестов.</p>
+<div class="hero" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:18px">
+<div><h3>Спросить у команды</h3><ol>
+<li>В каких странах ЕЭЗ партнёр открывает счета и какой там IBAN: бельгийский или местный.</li>
+<li>Можно ли с него платить налоги в Испании и Италии: там нужны банки с договором с ведомством.</li>
+<li>На каких языках поддержка.</li>
+<li>Из каких стран лист ожидания, сколько там фрилансеров и номадов.</li>
+<li>Сколько сейчас стоит привести клиента и какой бюджет на рекламу.</li>
+<li>Есть ли партнёр по декларации и в какой стране.</li></ol></div>
+<div><h3>Проверить тестами</h3><ol>
+<li>Страница с ценой €9 и €12 в Испании и Нидерландах, реклама €1–2 тыс. на страну: цена клика, заявки, готовность платить.</li>
+<li>Та же страница на английском без рекламы: сколько людей приходят сами из других стран.</li>
+<li>10 интервью: откладывают ли на налог, бывала ли нехватка.</li></ol></div>
+</div>
+<p>В первой версии процент налога задаёт человек, поэтому налоговые правила страны продукту не нужны. Их понадобится знать только для декларации, и её делаем через партнёра. Значит, открыть продукт можно всей ЕЭЗ по паспорту лицензии партнёра, а рекламу, язык и партнёра по декларации начать с одной страны.</p>
+<h3>Как меняется SOM</h3>
+<div id="som"></div>
+<p class="mut"><small>Бюджет рекламы одинаковый, около €740 тыс. за три года. Цена клиента по стране пересчитана по цене установки финансового приложения (Adjust 2025). Сколько людей приходят сами из других стран в сценарии В и насколько дороже клиент в Б, это наши допущения.</small></p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>А. Одна страна</th><th>Б. 2–3 похожие</th><th>В. Вся ЕЭЗ, реклама в одной</th></tr></thead><tbody>
+<tr><td>Налоговые правила</td><td>не нужны до декларации</td><td>не нужны до декларации</td><td>не нужны; декларация сначала в одной стране</td></tr>
+<tr><td>Реклама на 25 тыс.</td><td>около €750 тыс. в Испании</td><td>тот же бюджет делится, сарафан слабее</td><td>как А, сверху приходят сами</td></tr>
+<tr><td>Налоги со счёта</td><td colspan="3">В первой версии налог откладываем в приложении и не платим, IBAN не мешает. Понадобится, когда агент начнёт платить налоги: в Испании и Италии только через банки с договором с ведомством, в Германии и Нидерландах с любого IBAN ЕЭЗ.</td></tr>
+<tr><td>Язык и поддержка</td><td>английский и язык страны</td><td>2–3 языка</td><td>английский и язык страны рекламы</td></tr>
+<tr><td>Лицензия</td><td>уведомление регулятору, до 3 месяцев</td><td>то же на 2–3 страны</td><td>паспорт во все страны ЕЭЗ</td></tr>
+<tr><td>Риск</td><td>одна регуляторная неожиданность</td><td>дороже при том же бюджете</td><td>поддержка и жалобы из многих стран</td></tr>
+</tbody></table></div>
+<h3>Пять стран</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Испания</th><th>Германия</th><th>Нидерланды</th><th>Италия</th><th>Франция</th></tr></thead><tbody id="cc"></tbody></table></div>
+<p><b>Если решать сейчас, то Испания:</b> больше всех пользуются ИИ в банке, НДС платят все четыре раза в год, реклама дешёвая. <b>Запасная Нидерланды</b>, если стартуем только на английском. <b>Италия хороша второй</b>: самая сильная боль, но слабый английский и налог только через банки с договором. Германия дорогая и там уже есть сервис с тем же обещанием. Во Франции микропредприниматели платят процент с каждой выручки, откладывать почти нечего.</p>
+<p class="mut"><small>Против Испании: у 63% доход ниже минимальной зарплаты; новый указ с 2027 года может разрешить сдавать НДС раз в год при обороте до €85 тыс., его ещё должен утвердить парламент.</small></p>
+</div></section>
+
+<section class="band" id="nomads"><div class="w">
+<h2>Номады и крипто: канал, а не отдельная когорта</h2>
+<div class="hero" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div><h3>Почему не когорта</h3><ul>
+<li>Своей задачи нет. Номад, который работает на себя, спрашивает то же «сколько моих после налога». Таких 39–46% номадов, остальные наёмные.</li>
+<li>Мало людей: виз номада в Испании 7 800 за 2025 год.</li>
+<li>Крипто есть у 9% взрослых еврозоны, у работающих на себя в 3,4 раза чаще. Для 64% это инвестиция, а не деньги на каждый день.</li></ul></div>
+<div><h3>Как получаем</h3><ul>
+<li>Продукт открыт всей ЕЭЗ на английском, поэтому они приходят сами.</li>
+<li>Партнёрские ссылки у блогеров о переезде: так делает Wise, £10–50 за клиента.</li>
+<li>Коворкинги и сообщества: скидки, как у Xolo в IWG; r/digitalnomad около 2 млн участников.</li>
+<li>Крипто: позже подсказка про налог с продажи внутри того же агента, без отдельной рекламы.</li></ul></div>
+</div></div></section>
+
+<section class="band pl" id="trust"><div class="w">
+<h2>Насколько верить цифрам</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Цифра</th><th>Откуда</th><th>Как проверить</th></tr></thead><tbody>
+<tr><td>16,7 млн работают на себя</td><td>Данные: Евростат 2025, 19,3 млн без сотрудников в ЕЭЗ минус 13,4% сельского хозяйства</td><td>опрос в 2–3 странах</td></tr>
+<tr><td>13,5% готовы сменить способ</td><td>Оценка: 24–30% не откладывают на налог регулярно, берём половину</td><td>10 интервью</td></tr>
+<tr><td>47% платят, €9</td><td>Чужие данные: Monzo Business, там есть и компании; цены похожих сервисов €9–13</td><td>страница с ценой €9 и €12</td></tr>
+<tr><td>€50 за клиента</td><td>Партнёрские ставки Kontist, Finom, Holvi, Qonto €40–81. Из рекламы столько выходит при конверсии установки в клиента 9–14%</td><td>первый месяц рекламы</td></tr>
+<tr><td>Удержание 50% через год</td><td>Оценка по похожим сервисам</td><td>когорты первых месяцев</td></tr>
+<tr><td>Страны</td><td>Eurostat через IfM Bonn 2024, McKinsey 2026, Oliver Wyman 2026, EF EPI 2025, Adjust 2025, сайты налоговых</td><td>паспорт лицензии партнёра в реестре EBA</td></tr>
+</tbody></table></div>
+<p class="mut"><small>Основа расчёта: размер сегмента по методике AJTBD, таблица оценки достижимости рынка и шаблон PAM, TAM, SAM, SOM.</small></p>
+</div></section>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>{
+const $=i=>document.getElementById(i),f=(x,k=0)=>x.toLocaleString('ru-RU',{maximumFractionDigits:k}),tip=$('tip');
+const sq=$('sq');const drawSq=()=>{const W=sq.clientWidth;if(!W)return;const a=W-2,s2=a*Math.sqrt(.135),s3=Math.max(a*Math.sqrt(.135*.0067),3),lab=W>300;
+sq.innerHTML=`<rect x="1" y="1" width="${a}" height="${a}" fill="var(--pl)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="${W-1-s2}" y="${W-1-s2}" width="${s2}" height="${s2}" fill="var(--con)" stroke="var(--ink)"/>
+<rect x="${W-1-s3}" y="${W-1-s3}" width="${s3}" height="${s3}" fill="var(--y)" stroke="var(--ink)"/>
+<text x="16" y="34" fill="var(--ink)" font-size="${lab?20:15}" font-weight="500">TAM · 16,7 млн</text>
+<text x="${W-s2+10}" y="${W-s2+26}" fill="var(--ink)" font-size="${lab?16:13}" font-weight="500">SAM · 2,3 млн</text>
+<line x1="${W-1-s3}" y1="${W-1-s3/2}" x2="${W-s2+10}" y2="${W-s2/2+8}" stroke="var(--ink)"/>
+<text x="${W-s2+10}" y="${W-s2/2+4}" fill="var(--ink)" font-size="${lab?16:13}" font-weight="700">SOM · 14 тыс.</text>
+<text x="16" y="${W-16}" fill="var(--mut)" font-size="13">площадь в масштабе</text>`};
+const ro1=new ResizeObserver(drawSq);ro1.observe(sq);
+
+// итог за 3 года, € тыс., средний случай модели; строки доля платящих, столбцы цена клиента
+const G={9:{15:[-647,-943,-1401],28:[-427,-723,-1181],47:[-105,-401,-859],65:[199,-96,-555]},
+12:{15:[-549,-845,-1303],28:[-245,-540,-999],47:[201,-95,-553],65:[623,328,-131]},
+20:{15:[-289,-584,-1043],28:[242,-53,-512],47:[1018,723,264],65:[1753,1458,999]}};
+const T={9:[['71%','должны платить, чтобы выйти в ноль за 3 года'],['€22','максимум за клиента из рекламы'],['не хватит','удержания даже 100%: цена слишком низкая']],
+12:[['52%','должны платить, чтобы выйти в ноль за 3 года'],['€43','максимум за клиента из рекламы'],['64%','должны остаться через год']],
+20:[['30%','должны платить, чтобы выйти в ноль за 3 года'],['€98','максимум за клиента из рекламы'],['11%','должны остаться через год']]};
+const grid=p=>{$('grid').innerHTML=`<thead><tr><th>Платят</th><th class="n">€30</th><th class="n">€50</th><th class="n">€81</th></tr></thead><tbody>`+
+Object.entries(G[p]).map(([s,v])=>`<tr><td>${s}%</td>${v.map((x,i)=>`<td class="n ${x<0?'neg':'pos'} ${s==47&&i==1?'hl':''}">${x>0?'+':''}${f(x)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('thr').innerHTML=T[p].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')+`<div><b>Что делаем</b>${p==9?'€9 не возвращает рекламу ни при каком удержании: проверяем €12 как основную':p==12?'ниже порогов растём через партнёров и сарафан, рекламу режем':'выше рынка (€9–13): нужна декларация через партнёра, иначе не купят'}</div>`};
+$('pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('pr').children)x.setAttribute('aria-pressed',x===b);grid(+b.dataset.p)});grid(9);
+
+const TR=[['Клиент из рекламы €81 вместо €50',-859],['Платят 15% вместо 47%',-943],['Через год остаются 20% вместо 50%',-522],['Платят 65%',-96],['Клиент €30',-105],['Остаются 68%',-337]];
+const lo=-1000,hi=0,pc=x=>(x-lo)/(hi-lo)*100;
+$('torn').innerHTML=TR.map(([n,v])=>`<div class="rng"><div>${n}</div><div class="t"><i style="left:${pc(Math.min(v,-401))}%;width:${Math.abs(pc(v)-pc(-401))}%"></i><u style="left:${pc(-401)}%"></u></div><b class="n ${v<-401?'neg':'pos'}">${f(v)} тыс.</b></div>`).join('')+'<p class="mut"><small>Черта: средний случай, −401 тыс. Полоса: куда сдвигается итог.</small></p>';
+
+const C=[['Работаю на себя',16.7,'13,5%','47%','€89',8,95,262],['Поездка через турфирму',42.3,'5%','12%','€60',2,15,114],['Счета за дом',32,'7%','16%','€30',1,11,61],['План на месяц',29.7,'5%','16%','€30',1,7,37],['Поездка на одного, по ссылке',12,'5%','15%','€10,5',.02,1,25]];
+const mx=250;$('coh').innerHTML=C.map((r,i)=>`<div class="rng" data-t="${r[0]}: плохо ${f(r[5],2)}, средне ${r[6]}, хорошо ${r[7]} € млн"><div>${r[0]}</div><div class="t"><i style="left:${r[5]/mx*100}%;width:${(r[7]-r[5])/mx*100}%;${i?'':'background:var(--y)'}"></i><u style="left:${r[6]/mx*100}%"></u></div><b class="n">€${r[6]} млн</b></div>`).join('');
+$('ct').innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td class="n">${f(r[1],1)}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[6]}</td></tr>`).join('');
+
+const S=[['В. Вся ЕЭЗ, реклама в Испании','приходят сами +20%',16.7,702,1],['В. Вся ЕЭЗ, реклама в Испании','приходят сами +10%',15.3,644,1],['А. Только Италия','клиент €46',15.3,642],['А. Только Франция','клиент €47',14.8,621],['А. Только Испания','клиент €50',14.0,585],['Б. 2–3 похожие','клиент дороже на 20%',11.6,488],['А. Только Нидерланды','клиент €64',10.9,457],['А. Только Германия','клиент €68',10.3,433]];
+$('som').innerHTML='<div class="bars">'+S.map(r=>`<div class="bar ${r[4]?'y':''}" data-t="${r[0]}: ${f(r[2],1)} тыс. активных, €${r[3]} тыс. в год"><div>${r[0]}<small>${r[1]}</small></div><i style="width:${r[3]/720*100}%"></i><b>€${r[3]} тыс.<small>${f(r[2],1)} тыс. активных</small></b></div>`).join('')+'</div>';
+
+const K=[['Работают на себя без сотрудников, 2024','2,18 млн, +5%','1,79 млн, −17%','1,30 млн, +17%','3,22 млн, −10%','2,40 млн, +17%'],
+['Как платят налог','аванс раз в квартал, НДС все','аванс раз в квартал, НДС с €25 тыс.','частями до 11 раз, НДС с €20 тыс.','два крупных аванса в год','процент с каждой выручки'],
+['Пользуются ИИ в банке','26%','13%','нет данных','около 18–20%','15%'],
+['Английский, EF EPI','средний','очень высокий','первое место','средний','средний'],
+['Налоги с иностранного IBAN','через банки с договором','с любого IBAN ЕЭЗ','с любого, мандат бумагой','через банки с договором','бывают отказы'],
+['Реклама на 25 тыс.','€750 тыс.','€1 010 тыс.','€960 тыс.','€690 тыс.','€710 тыс.'],
+['Сильные конкуренты','Declarando, TaxDown','Kontist: то же обещание','bunq, Knab','Fiscozen, Qonto','Indy, Shine, Qonto']];
+$('cc').innerHTML=K.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.t;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+14)+'px';tip.style.opacity=1});
+}</script>
+</body></html>

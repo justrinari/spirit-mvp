@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Что поменялось после B2B</title>
+<meta name="claude:search" content="Итог двух исследований одной таблицей: MVP после B2C и MVP после B2B, что поменялось и почему.">
+<style>
+/* VOICE: рабочий меморандум, без оформления, только логика
+   IDEA: два итога рядом: что было после B2C, что стало после B2B, почему
+   PICTURE: одна таблица «было / стало / почему»
+   COLOUR and TYPE: чёрное на белом, выбранное жирным, допущение жёлтой пометкой
+   LAYOUT: одна колонка до 820px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15171a,#e9eaec);--mut:light-dark(#62686f,#9aa0a6);--line:light-dark(#e3e5e8,#30343a);--on:light-dark(#eef4f9,#1d2a35);--as:light-dark(#fff6df,#3a3020);--asb:light-dark(#e7c66a,#8a7232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:40px 0 6px}
+.lead{color:var(--mut);margin:0 0 20px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;padding:12px 0;border-block:1px solid var(--line)}
+.chain span{white-space:nowrap}.chain i{color:var(--mut);font-style:normal}
+.q{color:var(--mut);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 12px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+tr.adv td{background:var(--as)}
+tr.on td,tr.strat td,tr.pull td{background:var(--on);font-weight:600}
+tr.st td:nth-child(2),tr.st td:nth-child(3){color:inherit}
+.tag{font-size:12.5px;white-space:nowrap}
+.why{margin:8px 0}
+.as{background:var(--as);border-left:3px solid var(--asb);padding:8px 12px;margin:10px 0 0;font-size:15px}
+.as b{font-weight:600}
+.how{margin:0 0 12px;padding-left:22px;font-size:15px}.how li{margin:3px 0}
+.desc{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px}
+.sum .sub{margin:6px 0 4px;padding-left:20px}.sum .sub li{margin:4px 0}
+.sum{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 8px}
+.note{color:var(--mut);font-size:13.5px}
+.defs{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 20px;font-size:14.5px}.defs dt{font-weight:600}.defs dd{margin:0}
+.src{color:var(--mut);font-size:12.5px;white-space:nowrap}
+@media(max-width:600px){.defs{grid-template-columns:1fr}.defs dd{margin-bottom:6px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
+.gmx{display:grid;grid-template-columns:64px repeat(4,1fr);gap:3px;margin:8px 0 14px;font-size:12.5px}
+.gh{color:var(--mut);font-size:12px;padding:2px 4px}.gy{display:flex;align-items:center;justify-content:flex-end;font-weight:600}
+.gc{min-height:34px;padding:4px;border-radius:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
+.z-go{background:light-dark(#e3f3e6,#1e3324)}.z-later{background:light-dark(#fbf1d6,#3a3220)}.z-no{background:light-dark(#f0f1f3,#24272b)}
+.chip{background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:1px 7px;line-height:1.35}
+.k-on{border-color:#2f8f4e;font-weight:600}.k-st{border-color:#c79a2b}.k-fn{border-color:#5b7fb8;border-style:dashed}.k-base{border-color:#9b7fe0;border-style:dashed}.k-no{color:var(--mut)}
+@media(max-width:600px){.gmx{grid-template-columns:40px repeat(4,1fr);font-size:11px}}
+
+td.new{font-weight:600}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><main>
+<h1>Что поменялось после исследования B2B</h1>
+<p class="lead">Черновик. Первое исследование (B2C) дало MVP для тех, кто работает на себя. Второе (B2B: 27 рынков, порядок по ключам, фокус по DHM) не поменяло группу и обещание, но расширило ядро и добавило базу. Спека B2C остаётся как итог первого исследования, здесь итог обоих.</p>
+<div class="sum"><b>Коротко.</b><ol class="how" style="margin-top:6px">
+<li>Человек и обещание те же: «всегда знаю, сколько денег моих».</li>
+<li>Ядро шире: плюс три фичи, которые делают ответ точнее.</li>
+<li>Отличие то же, новых фич не создаём: пишет первым о нехватке, «хватит ли после налога» до траты, личное и рабочее в одном агенте. Этого нет ни у кого.</li>
+<li>База: MCP к своему ИИ на чтение в MVP, остальное позже.</li>
+<li>Порядок после MVP теперь по ключам, а не по этапам B2C.</li>
+</ol></div>
+<table class="stack"><thead><tr><th>Что</th><th>После B2C (итог 1)</th><th>После B2B (итог 2)</th><th>Почему</th></tr></thead><tbody><tr><td><b>Для кого</b></td><td>частные лица, группа «Работаю на себя»</td><td class="new">тот же человек, личные и рабочие деньги рядом; ядро карты: «сколько из прихода моё» и «развести личные и рабочие»</td><td>исследование B2B (вердикт NARROW): сузили до денег дела у того же человека, а не компаний в целом</td></tr><tr><td><b>Чем отличаемся</b></td><td>«ответ до траты»</td><td class="new">один ответ «сколько моих» с налогом по всем банкам; раскладка прихода сама по себе не отличие</td><td>фокус по DHM: Kontist, Accountable и Qonto уже откладывают налог сами; банк не покажет чужие счета</td></tr><tr><td><b>Ядро MVP</b></td><td>раскладывает приход; свободная сумма и из чего она; «могу ли потратить»; переводит после «да»; предупреждает заранее</td><td class="new">то же плюс три фичи: сам находит будущие списания и счета; прогноз по дням до следующего прихода; ожидаемые приходы от клиентов</td><td>Б-лайт по 23 рынкам вне ядра: без списаний «пишет первым» ошибается; «дотяну ли до прихода» главный вопрос при неровном доходе. Допущение: счета клиентам читаем без своего инструмента счетов</td></tr><tr><td><b>База MVP</b></td><td>только чтение, лимиты, список действий агента</td><td class="new">то же плюс MCP к своему ИИ, только чтение</td><td>у Qonto, Finom, Holvi, Wise уже есть; без этого выглядим слабее (9.35)</td></tr><tr><td><b>База позже</b></td><td>не было</td><td class="new">траты по категориям и валюты к шагу 2, подписки к шагу 5</td><td>есть у всех банков, делаем без расчёта на доход; траты по категориям «сколько моих» не проверяют, поэтому не в MVP</td></tr><tr><td><b>Кандидаты</b></td><td>«ровная зарплата» отложена (обещание 3)</td><td class="new">«ровная зарплата» кандидат после ядра, шаг 3</td><td>проходит DHM: те же правила и история, деньги на Equals. Спрос не проверен</td></tr><tr><td><b>Налог</b></td><td>ставку задаёт человек, декларацию не делаем</td><td class="new">то же; свой расчёт налога в шаге 3, подача через партнёра в шаге 4</td><td>самая сильная защита, но риск консультации. Допущение: если юрист скажет, что расчёт не консультация, ставим сразу за ядром. Ответа нет</td></tr><tr><td><b>Порядок</b></td><td>этапы: 2 план на месяц, 3 поездка, 4 счета за дом</td><td class="new">шаги по ключам: 0 база, 1 ядро, 2 деньги за границу и валюты, 3 тот же человек, 4 налог посчитан и подан, 5 дополнения (месяц, поездка, счета здесь)</td><td>карта смотрит на деньги всех 27 рынков; этапы B2C выбраны внутри одной группы. Этапы B2C не переписываю: это итог первого исследования</td></tr><tr><td><b>USDC</b></td><td>не делаем: откладывает проверку главного</td><td class="new">нет данных</td><td>крипто не исследовали: в шаге 0 вне рамки</td></tr></tbody></table>
+<p class="as"><b>Допущения.</b> Счета клиентам читаем без своего инструмента счетов. Спрос на «ровную зарплату» не проверен. Нет ответа юриста про свой расчёт налога. На людях ничего из этого не проверял.</p>
+<p class="note" style="margin-top:28px">Источники: спека B2C <a href="/spirit-mvp/b2c/">как пришёл к MVP</a>, спека B2B <a href="/spirit-mvp/b2b/">27 рынков и порядок</a>, <a href="/spirit-mvp/dhm/">фокус по DHM</a>, карта рынков.</p>
+</main></body></html>
